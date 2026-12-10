@@ -1,0 +1,55 @@
+<makeroom-design units="ft" ceiling="11ft">
+  <makeroom-room id="seating" name="Window seats" x="12ft" y="0" width="24ft" depth="10ft" floor="oak-light" label="false">
+    <makeroom-box name="Bench" x="11.6ft" y="1.25ft" width="22ft" depth="1ft 8in" height="1ft 6in" material="walnut"></makeroom-box>
+    <makeroom-box name="Bench back" x="11.6ft" y="0.6ft" z="1ft 6in" width="22ft" depth="5in" height="1ft 6in" material="fabric-rust"></makeroom-box>
+    <makeroom-dining-table x="3ft" y="3.4ft" seats="2" chairs="false" width="2.5ft" depth="2.5ft" material="oak-light"></makeroom-dining-table>
+    <makeroom-chair x="3ft" y="5.5ft" rotate="180"></makeroom-chair>
+    <makeroom-dining-table x="9ft" y="3.4ft" seats="2" chairs="false" width="2.5ft" depth="2.5ft" material="oak-light"></makeroom-dining-table>
+    <makeroom-chair x="9ft" y="5.5ft" rotate="180"></makeroom-chair>
+    <makeroom-dining-table x="15ft" y="3.4ft" seats="2" chairs="false" width="2.5ft" depth="2.5ft" material="oak-light"></makeroom-dining-table>
+    <makeroom-chair x="15ft" y="5.5ft" rotate="180"></makeroom-chair>
+    <makeroom-dining-table x="21ft" y="3.4ft" seats="2" chairs="false" width="2.5ft" depth="2.5ft" material="oak-light"></makeroom-dining-table>
+    <makeroom-chair x="21ft" y="5.5ft" rotate="180"></makeroom-chair>
+  </makeroom-room>
+  <makeroom-room id="cafe" name="Café" x="0" y="10ft" width="36ft" depth="15ft" floor="oak-light">
+    <makeroom-counter name="Back counter" x="4ft" y="1.2ft" length="6ft"></makeroom-counter>
+    <makeroom-counter name="Service counter" x="6ft" y="6.4ft" length="10ft" depth="2ft 3in" material="walnut" top="marble-white"></makeroom-counter>
+    <makeroom-box name="Coffee machine" x="3ft" y="6.3ft" z="3ft" width="2ft 4in" depth="1ft 6in" height="1ft 5in" material="steel"></makeroom-box>
+    <makeroom-box name="Pastry case" x="8ft" y="6.3ft" z="3ft" width="3ft" depth="1ft 6in" height="1ft 2in" material="mirror"></makeroom-box>
+    <makeroom-pendant x="6ft" y="6.4ft" count="3" spacing="3ft"></makeroom-pendant>
+    <makeroom-dining-table x="17ft" y="5ft" seats="4" shape="round" material="oak-light"></makeroom-dining-table>
+    <makeroom-dining-table x="24ft" y="5ft" seats="4" shape="round" material="oak-light"></makeroom-dining-table>
+    <makeroom-dining-table x="31ft" y="5ft" seats="4" shape="round" material="oak-light"></makeroom-dining-table>
+    <makeroom-dining-table x="18ft" y="12.9ft" rotate="90" seats="2" material="oak-light"></makeroom-dining-table>
+    <makeroom-dining-table x="29ft" y="12.9ft" rotate="90" seats="2" material="oak-light"></makeroom-dining-table>
+    <makeroom-plant x="34.4ft" y="1.5ft" size="large"></makeroom-plant>
+    <makeroom-plant x="1.4ft" y="13.4ft" size="large"></makeroom-plant>
+  </makeroom-room>
+  <makeroom-room id="kitchen" name="Kitchen" x="0" y="0" width="12ft" depth="10ft" floor="tile-grey">
+    <makeroom-counter x="6ft" y="1.4ft" length="10ft" material="steel" top="steel"></makeroom-counter>
+    <makeroom-sink x="3.5ft" y="1.4ft"></makeroom-sink>
+    <makeroom-hob x="8ft" y="1.4ft"></makeroom-hob>
+    <makeroom-fridge x="1.55ft" y="7.3ft" rotate="270"></makeroom-fridge>
+  </makeroom-room>
+  <makeroom-group id="walls" name="Walls">
+    <makeroom-wall id="w1" x1="0" y1="0" x2="36ft" y2="0" thickness="9in">
+      <makeroom-window offset="4ft" width="4ft" sill="4ft" height="2ft"></makeroom-window>
+      <makeroom-window offset="14ft" width="9ft" sill="3.5ft" height="4.5ft"></makeroom-window>
+      <makeroom-window offset="25ft" width="9ft" sill="3.5ft" height="4.5ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w2" x1="36ft" y1="0" x2="36ft" y2="25ft" thickness="9in">
+      <makeroom-window offset="2ft" width="7ft" sill="2ft" height="6ft"></makeroom-window>
+      <makeroom-window offset="13ft" width="9ft" sill="2ft" height="6ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w3" x1="36ft" y1="25ft" x2="0" y2="25ft" thickness="9in">
+      <makeroom-window offset="2ft" width="10ft" sill="2ft" height="6ft"></makeroom-window>
+      <makeroom-window offset="13ft" width="10ft" sill="2ft" height="6ft"></makeroom-window>
+      <makeroom-door name="Front door" offset="27.5ft" width="3.5ft" material="teak"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w4" x1="0" y1="25ft" x2="0" y2="0" thickness="9in"></makeroom-wall>
+    <makeroom-wall id="w5" x1="12ft" y1="0" x2="12ft" y2="10ft"></makeroom-wall>
+    <makeroom-wall id="w6" x1="0" y1="10ft" x2="12ft" y2="10ft">
+      <makeroom-door name="Kitchen door" offset="8.5ft" width="2.75ft"></makeroom-door>
+    </makeroom-wall>
+  </makeroom-group>
+</makeroom-design>

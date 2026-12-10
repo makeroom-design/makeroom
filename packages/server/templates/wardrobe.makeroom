@@ -1,0 +1,25 @@
+<makeroom-design units="ft" ceiling="9ft">
+  <makeroom-type name="fitted-wardrobe" label="Fitted wardrobe" group="Bedroom">
+    <makeroom-setting name="width" kind="length" default="9ft"></makeroom-setting>
+    <makeroom-setting name="height" kind="length" default="7ft 6in"></makeroom-setting>
+    <makeroom-setting name="depth" kind="length" default="2ft"></makeroom-setting>
+    <makeroom-setting name="bays" kind="number" default="3"></makeroom-setting>
+    <makeroom-setting name="drawers" kind="number" default="3"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="oak-light"></makeroom-setting>
+    <makeroom-box x="0" y="0" z="0" w="width" d="0.5in" h="height" material="laminate-white"></makeroom-box>
+    <makeroom-box x="0" y="0" z="0" w="width" d="depth" h="3in" material="material"></makeroom-box>
+    <makeroom-box x="0" y="0" z="height - 1in" w="width" d="depth" h="1in" material="material"></makeroom-box>
+    <makeroom-box repeat="bays + 1" x="i * (width - 1in) / bays" y="0" z="3in" w="1in" d="depth" h="height - 4in" material="material"></makeroom-box>
+    <makeroom-box repeat="bays - 1" x="i * (width - 1in) / bays + 1in" y="0.5in" z="height - 1ft 3in" w="(width - 1in) / bays - 1in" d="depth - 0.5in" h="1in" material="material"></makeroom-box>
+    <makeroom-box repeat="bays - 1" x="i * (width - 1in) / bays + 1in" y="depth / 2" z="height - 1ft 8in" w="(width - 1in) / bays - 1in" d="1in" h="1in" material="steel"></makeroom-box>
+    <makeroom-box repeat="5" x="6in + i * 4.5in" y="depth / 2 - 9in" z="height - 5ft 2in" w="2in" d="1ft 6in" h="3ft 5in" material="fabric-navy"></makeroom-box>
+    <makeroom-box if="bays > 2" repeat="4" x="(width - 1in) / bays + 7in + i * 5in" y="depth / 2 - 9in" z="height - 4ft 6in" w="2in" d="1ft 6in" h="2ft 9in" material="fabric-rust"></makeroom-box>
+    <makeroom-box repeat="drawers" x="(bays - 1) * (width - 1in) / bays + 1in" y="1in" z="3in + i * 9in" w="(width - 1in) / bays - 1in" d="depth - 1in" h="8.5in" material="material"></makeroom-box>
+    <makeroom-box repeat="drawers" x="(bays - 1) * (width - 1in) / bays + (width - 1in) / bays / 2 - 3in" y="depth" z="3in + i * 9in + 4in" w="7in" d="0.75in" h="0.75in" material="steel"></makeroom-box>
+    <makeroom-box repeat="3" x="(bays - 1) * (width - 1in) / bays + 1in" y="0.5in" z="3in + drawers * 9in + 1in + (i + 1) * (height - 5in - drawers * 9in) / 4" w="(width - 1in) / bays - 1in" d="depth - 0.5in" h="1in" material="material"></makeroom-box>
+    <makeroom-box repeat="3" x="(bays - 1) * (width - 1in) / bays + 5in" y="5in" z="3in + drawers * 9in + 2in + (i + 1) * (height - 5in - drawers * 9in) / 4" w="1ft 4in" d="1ft" h="6in" material="fabric-linen"></makeroom-box>
+  </makeroom-type>
+  <makeroom-fitted-wardrobe id="wardrobe" name="Fitted wardrobe" x="0" y="0"></makeroom-fitted-wardrobe>
+  <makeroom-rug x="0" y="3.2ft" width="7ft" depth="3ft 6in" material="fabric-sage"></makeroom-rug>
+  <makeroom-plant x="5.6ft" y="0.2ft" size="large"></makeroom-plant>
+</makeroom-design>

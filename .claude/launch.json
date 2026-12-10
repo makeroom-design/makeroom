@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "makeroom-dev", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 5173 },
+    {
+      "name": "makeroom-site",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@makeroom/site", "dev"],
+      "port": 4321
+    }
+  ]
+}

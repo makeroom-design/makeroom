@@ -1,0 +1,177 @@
+---
+// One layout for every page in src/data/pages.ts: the six use cases, "for Mac" and "floor plan to 3D".
+import { Image } from 'astro:assets'
+import AppWindow from '../components/AppWindow.astro'
+import Closing from '../components/Closing.astro'
+import Download from '../components/Download.astro'
+import Faq from '../components/Faq.astro'
+import Footer from '../components/Footer.astro'
+import Nav from '../components/Nav.astro'
+import UseCaseTiles from '../components/UseCaseTiles.astro'
+import { PAGES, type PageData } from '../data/pages'
+import Base from '../layouts/Base.astro'
+import { appSchema, faqSchema } from '../lib/schema'
+
+export function getStaticPaths() {
+  return PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }))
+}
+interface Props {
+  page: PageData
+}
+const { page } = Astro.props
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  schema={[appSchema(page.description), faqSchema(page.faq)]}
+  picture={page.slug}
+  pictureAlt={`${page.windowAlt}, with the words ${page.h1.join(' ')}`}
+>
+  <div class="hero">
+    <Nav />
+    <div class="heading">
+      <p class="label">{page.label}</p>
+      <h1 class="display small">{page.h1[0]} <br />{page.h1[1]}</h1>
+      <p class="lede">{page.lede}</p>
+      <Download />
+    </div>
+    <div class="stage">
+      <AppWindow src={page.window} alt={page.windowAlt} eager />
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="split">
+      <p class="side label">How it works</p>
+      <p class="main statement small">{page.statement[0]} <span>{page.statement[1]}</span></p>
+    </div>
+
+    <div class="views">
+      {
+        page.views.map((v) => (
+          <figure>
+            <div class="frame">
+              <Image
+                src={v.image}
+                alt={v.alt}
+                widths={[660, 1320, 1840]}
+                sizes="(max-width: 900px) calc(100vw - 48px), 652px"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <b>{v.name}.</b> {v.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <ul class="points">
+      {
+        page.points.map((p) => (
+          <li>
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Faq items={page.faq} />
+
+    <section class="block more">
+      <h2 class="h2">More to plan</h2>
+      <UseCaseTiles />
+    </section>
+  </main>
+
+  <Closing />
+  <Footer />
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 72px var(--pad) 0;
+    text-align: center;
+  }
+  .heading .lede {
+    max-width: 660px;
+  }
+  .stage {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 56px var(--pad) 0;
+    /* The window runs off the bottom of the hero, as if the page were cut across it. */
+    margin-bottom: -112px;
+  }
+  .views {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .views .frame {
+    aspect-ratio: 652 / 400;
+  }
+  figcaption {
+    padding-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--muted);
+  }
+  figcaption b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .points h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .points p {
+    padding-top: 8px;
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--muted);
+  }
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  @media (max-width: 900px) {
+    .heading {
+      padding-top: 48px;
+    }
+    .stage {
+      padding-top: 40px;
+      margin-bottom: -40px;
+    }
+    .views,
+    .points {
+      grid-template-columns: 1fr;
+    }
+    .points {
+      gap: 28px;
+    }
+  }
+</style>

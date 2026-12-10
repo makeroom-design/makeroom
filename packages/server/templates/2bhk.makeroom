@@ -1,0 +1,76 @@
+<makeroom-design units="ft" ceiling="10ft">
+  <makeroom-room id="master" name="Master bedroom" x="0" y="0" width="13ft" depth="12ft">
+    <makeroom-bed id="bed-1" x="6.5ft" y="4.01ft" size="queen"></makeroom-bed>
+    <makeroom-side-table id="side-table-1" x="2.4ft" y="1.18ft"></makeroom-side-table>
+    <makeroom-side-table id="side-table-2" x="10.6ft" y="1.18ft"></makeroom-side-table>
+    <makeroom-wardrobe id="wardrobe-1" x="1.43ft" y="8.6ft" rotate="270" width="5ft"></makeroom-wardrobe>
+  </makeroom-room>
+  <makeroom-room id="bath1" name="Bath" x="13ft" y="0" width="6ft" depth="7ft" floor="tile-grey">
+    <makeroom-toilet id="toilet-1" x="1.2ft" y="1.49ft"></makeroom-toilet>
+    <makeroom-shower id="shower-1" x="4.28ft" y="1.9ft"></makeroom-shower>
+    <makeroom-basin id="basin-1" x="5.03ft" y="4.8ft" rotate="90"></makeroom-basin>
+  </makeroom-room>
+  <makeroom-room id="bed2" name="Bedroom 2" x="19ft" y="0" width="12ft" depth="12ft">
+    <makeroom-bed id="bed-2" x="6ft" y="3.8ft" size="double"></makeroom-bed>
+    <makeroom-wardrobe id="wardrobe-2" x="10.57ft" y="8ft" rotate="90" width="5ft"></makeroom-wardrobe>
+    <makeroom-desk id="desk-1" x="10ft" y="1.43ft" width="3ft"></makeroom-desk>
+  </makeroom-room>
+  <makeroom-room id="passage" name="Passage" x="13ft" y="7ft" width="6ft" depth="5ft" label="false"></makeroom-room>
+  <makeroom-room id="living" name="Living and dining" x="0" y="12ft" width="18ft" depth="14ft">
+    <makeroom-rug id="rug-1" x="4.6ft" y="6ft" width="5ft" depth="7ft"></makeroom-rug>
+    <makeroom-sofa id="sofa-1" x="1.9ft" y="6ft" rotate="270" seats="3"></makeroom-sofa>
+    <makeroom-coffee-table id="coffee-table-1" x="5ft" y="6ft" rotate="90" width="3.5ft"></makeroom-coffee-table>
+    <makeroom-tv-unit id="tv-unit-1" x="9.5ft" y="6ft" rotate="90" width="5ft" tv="55"></makeroom-tv-unit>
+    <makeroom-dining-table id="dining-table-1" x="14ft" y="10ft" seats="4" rotate="90"></makeroom-dining-table>
+    <makeroom-plant id="plant-1" x="16.9ft" y="12.85ft" size="medium"></makeroom-plant>
+  </makeroom-room>
+  <makeroom-room id="kitchen" name="Kitchen" x="18ft" y="12ft" width="13ft" depth="9ft" floor="tile-vitrified">
+    <makeroom-counter id="counter-1" x="7.35ft" y="1.22ft" length="10.5ft"></makeroom-counter>
+    <makeroom-hob id="hob-1" x="5ft" y="1.22ft"></makeroom-hob>
+    <makeroom-sink id="sink-1" x="10ft" y="1.22ft"></makeroom-sink>
+    <makeroom-fridge id="fridge-1" x="11.4ft" y="7.2ft" rotate="90"></makeroom-fridge>
+  </makeroom-room>
+  <makeroom-room id="bath2" name="Bath 2" x="18ft" y="21ft" width="6ft" depth="5ft" floor="tile-grey">
+    <makeroom-toilet id="toilet-2" x="4.9ft" y="3.51ft" rotate="180"></makeroom-toilet>
+    <makeroom-basin id="basin-2" x="0.97ft" y="3.65ft" rotate="270"></makeroom-basin>
+  </makeroom-room>
+  <makeroom-room id="balcony" name="Balcony" x="24ft" y="21ft" width="7ft" depth="5ft" floor="tile-terracotta">
+    <makeroom-washer id="washer-1" x="1.25ft" y="3.6ft" rotate="180"></makeroom-washer>
+    <makeroom-plant id="plant-2" x="5.88ft" y="3.88ft" size="medium"></makeroom-plant>
+  </makeroom-room>
+  <makeroom-group id="walls" name="Walls">
+    <makeroom-wall id="w1" x1="0" y1="0" x2="31ft" y2="0" thickness="9in">
+      <makeroom-window id="win1" offset="3ft" width="6ft"></makeroom-window>
+      <makeroom-window id="win2" offset="14.5ft" width="2.5ft" sill="5.5ft" height="1.5ft"></makeroom-window>
+      <makeroom-window id="win3" offset="22ft" width="6ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w2" x1="31ft" y1="0" x2="31ft" y2="26ft" thickness="9in">
+      <makeroom-window id="win4" offset="14ft" width="5ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w3" x1="31ft" y1="26ft" x2="0" y2="26ft" thickness="9in">
+      <makeroom-door id="d1" name="Main door" offset="26ft" width="3.5ft" material="teak"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w4" x1="0" y1="26ft" x2="0" y2="0" thickness="9in">
+      <makeroom-window id="win5" offset="5ft" width="6ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w5" x1="13ft" y1="0" x2="13ft" y2="12ft"></makeroom-wall>
+    <makeroom-wall id="w6" x1="13ft" y1="7ft" x2="19ft" y2="7ft">
+      <makeroom-door id="d2" name="Bath door" offset="1.5ft" width="2.5ft"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w7" x1="19ft" y1="0" x2="19ft" y2="12ft">
+      <makeroom-door id="d3" name="Bedroom 2 door" offset="8ft" width="3ft" hinge="right"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w8" x1="0" y1="12ft" x2="13ft" y2="12ft">
+      <makeroom-door id="d4" name="Master door" offset="9.25ft" width="3ft" swing="out" hinge="right"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w9" x1="19ft" y1="12ft" x2="31ft" y2="12ft"></makeroom-wall>
+    <makeroom-wall id="w10" x1="18ft" y1="12ft" x2="18ft" y2="26ft">
+      <makeroom-opening id="opening-1" offset="1ft" width="5ft"></makeroom-opening>
+    </makeroom-wall>
+    <makeroom-wall id="w11" x1="18ft" y1="21ft" x2="31ft" y2="21ft">
+      <makeroom-door id="d5" name="Bath 2 door" offset="1ft" width="2.5ft"></makeroom-door>
+      <makeroom-window id="win6" name="Balcony door" offset="8ft" width="3ft" sill="0" height="7ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w12" x1="24ft" y1="21ft" x2="24ft" y2="26ft"></makeroom-wall>
+  </makeroom-group>
+</makeroom-design>

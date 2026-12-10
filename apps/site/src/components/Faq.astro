@@ -1,0 +1,73 @@
+---
+// Questions with plain answers. Each answer starts with the answer itself, so a search engine or an AI
+// answer can lift the first sentence. Pages pass the same list to faqSchema() for the structured data.
+import type { QA } from '../lib/schema'
+
+interface Props {
+  items: QA[]
+}
+const { items } = Astro.props
+---
+
+<section class="block faq" aria-labelledby="questions">
+  <h2 class="h2" id="questions">Questions</h2>
+  <dl>
+    {
+      items.map((it) => (
+        <div class="qa">
+          <dt>{it.q}</dt>
+          <dd>{it.a}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .faq {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+  }
+  .h2 {
+    width: 280px;
+    flex-shrink: 0;
+  }
+  dl {
+    flex: 1;
+    margin: 0;
+  }
+  .qa {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .qa:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .qa:last-child {
+    padding-bottom: 0;
+  }
+  dt {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .faq {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .h2 {
+      width: auto;
+    }
+  }
+</style>

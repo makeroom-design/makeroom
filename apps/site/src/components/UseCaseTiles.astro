@@ -1,0 +1,87 @@
+---
+// Six template pictures, each a link to its own page. The pictures are the ones Home shows on its cards.
+import { Image } from 'astro:assets'
+import cafe from '../assets/templates/cafe.png'
+import deck from '../assets/templates/deck.png'
+import house from '../assets/templates/house.png'
+import kitchen from '../assets/templates/kitchen.png'
+import office from '../assets/templates/office.png'
+import wardrobe from '../assets/templates/wardrobe.png'
+
+const TILES = [
+  {
+    image: house,
+    label: 'House floor plans',
+    href: '/floor-plan-software-mac',
+    alt: 'A four bedroom house in 3D',
+  },
+  {
+    image: kitchen,
+    label: 'Kitchen planner',
+    href: '/kitchen-planner',
+    alt: 'A kitchen with an island in 3D',
+  },
+  { image: cafe, label: 'Café and restaurant layouts', href: '/restaurant-floor-plan', alt: 'A café in 3D' },
+  {
+    image: office,
+    label: 'Office layout planner',
+    href: '/office-layout-planner',
+    alt: 'A small office in 3D',
+  },
+  {
+    image: wardrobe,
+    label: 'Wardrobe and closet design',
+    href: '/closet-design-tool',
+    alt: 'A fitted wardrobe in 3D',
+  },
+  { image: deck, label: 'Deck designer', href: '/deck-designer', alt: 'A deck with a pergola in 3D' },
+]
+---
+
+<ul class="tiles">
+  {
+    TILES.map((t) => (
+      <li>
+        <a href={t.href}>
+          <Image src={t.image} alt={t.alt} width={420} loading="lazy" />
+          <span>{t.label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  a :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+  }
+  a:hover :global(img) {
+    transform: translateY(-3px);
+  }
+  @media (max-width: 1000px) {
+    .tiles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .tiles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

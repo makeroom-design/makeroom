@@ -1,0 +1,17 @@
+<makeroom-design units="ft" ceiling="8ft">
+  <makeroom-type name="ladder-shelf" label="Ladder shelf" group="Living" walkway="true">
+    <makeroom-setting name="width" kind="length" default="3ft"></makeroom-setting>
+    <makeroom-setting name="height" kind="length" default="6ft"></makeroom-setting>
+    <makeroom-setting name="shelves" kind="number" default="5"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="walnut"></makeroom-setting>
+    <makeroom-box repeat="2" x="i * (width - 1.5in)" y="0" z="0" w="1.5in" d="1ft 2in" h="height" material="material"></makeroom-box>
+    <makeroom-box repeat="shelves" x="1.5in" y="(shelves - 1 - i) * 0.4in" z="2in + i * (height - 6in) / (shelves - 1)" w="width - 3in" d="1ft 2in - (shelves - 1 - i) * 0.8in" h="1in" material="material"></makeroom-box>
+  </makeroom-type>
+  <makeroom-ladder-shelf id="shelf" name="Ladder shelf" x="0" y="0">
+    <makeroom-plant x="-0.6ft" y="0" z="4ft 4.5in" size="small"></makeroom-plant>
+    <makeroom-box name="Books" x="0.4ft" y="0" z="3ft" width="1ft 2in" depth="8in" height="10in" material="fabric-rust"></makeroom-box>
+    <makeroom-box name="Books" x="-0.2ft" y="0" z="1ft 7.5in" width="1ft 6in" depth="9in" height="11in" material="fabric-navy"></makeroom-box>
+    <makeroom-box name="Box" x="0.6ft" y="0" z="3in" width="1ft" depth="10in" height="8in" material="fabric-linen"></makeroom-box>
+  </makeroom-ladder-shelf>
+  <makeroom-rug x="0" y="1.6ft" width="5ft" depth="3ft" material="fabric-sage"></makeroom-rug>
+</makeroom-design>

@@ -1,0 +1,30 @@
+<makeroom-design units="ft" ceiling="9ft">
+  <makeroom-type name="deck" label="Deck" group="Outdoors">
+    <makeroom-setting name="width" kind="length" default="16ft"></makeroom-setting>
+    <makeroom-setting name="depth" kind="length" default="12ft"></makeroom-setting>
+    <makeroom-setting name="board" kind="length" default="5.5in"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="teak"></makeroom-setting>
+    <makeroom-box repeat="6" x="i * (width - 4in) / 5" y="0" z="0" w="4in" d="depth" h="6in" material="wood-dark"></makeroom-box>
+    <makeroom-box repeat="floor(depth / (board + 0.25in))" x="0" y="i * (board + 0.25in)" z="6in" w="width" d="board" h="1in" material="material"></makeroom-box>
+  </makeroom-type>
+  <makeroom-type name="pergola" label="Pergola" group="Outdoors">
+    <makeroom-setting name="width" kind="length" default="10ft"></makeroom-setting>
+    <makeroom-setting name="depth" kind="length" default="8ft"></makeroom-setting>
+    <makeroom-setting name="height" kind="length" default="8ft"></makeroom-setting>
+    <makeroom-setting name="slats" kind="number" default="9"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="walnut"></makeroom-setting>
+    <makeroom-box repeat="4" x="(i % 2) * (width - 5in)" y="floor(i / 2) * (depth - 5in)" z="0" w="5in" d="5in" h="height" material="material"></makeroom-box>
+    <makeroom-box repeat="2" x="-8in" y="i * (depth - 5in)" z="height" w="width + 1ft 4in" d="5in" h="7in" material="material"></makeroom-box>
+    <makeroom-box repeat="slats" x="i * (width - 2in) / (slats - 1)" y="-1ft" z="height + 7in" w="2in" d="depth + 2ft" h="5in" material="material"></makeroom-box>
+  </makeroom-type>
+  <makeroom-deck id="deck" name="Deck" x="0" y="0"></makeroom-deck>
+  <makeroom-pergola id="pergola" name="Pergola" x="-2.5ft" y="-1.5ft" z="7in">
+    <makeroom-dining-table id="table" x="0" y="0" rotate="90" seats="4" material="teak"></makeroom-dining-table>
+  </makeroom-pergola>
+  <makeroom-armchair x="5.6ft" y="-3.8ft" z="7in" rotate="90"></makeroom-armchair>
+  <makeroom-armchair x="5.6ft" y="0.8ft" z="7in" rotate="90"></makeroom-armchair>
+  <makeroom-side-table x="5.9ft" y="-1.5ft" z="7in"></makeroom-side-table>
+  <makeroom-plant x="6.8ft" y="4.8ft" z="7in" size="large"></makeroom-plant>
+  <makeroom-plant x="-6.9ft" y="4.9ft" z="7in" size="medium"></makeroom-plant>
+  <makeroom-box name="Step" x="2ft" y="6.6ft" width="4ft" depth="1ft 2in" height="3.5in" material="teak"></makeroom-box>
+</makeroom-design>

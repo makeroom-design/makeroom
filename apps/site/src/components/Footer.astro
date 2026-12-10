@@ -1,0 +1,77 @@
+---
+import { OWNER } from '../config'
+import Logo from './Logo.astro'
+
+const LINKS = [
+  { href: '/kitchen-planner', label: 'Kitchen planner' },
+  { href: '/closet-design-tool', label: 'Closet design' },
+  { href: '/deck-designer', label: 'Deck designer' },
+  { href: '/office-layout-planner', label: 'Office layout' },
+  { href: '/restaurant-floor-plan', label: 'Restaurant floor plan' },
+  { href: '/bathroom-planner', label: 'Bathroom planner' },
+  { href: '/floor-plan-software-mac', label: 'For Mac' },
+  { href: '/floor-plan-to-3d', label: 'Floor plan to 3D' },
+  { href: '/guides/how-to-draw-a-floor-plan', label: 'How to draw a floor plan' },
+  { href: '/whats-new', label: "What's new" },
+]
+---
+
+<footer>
+  <a class="brand" href="/"><Logo size={20} /><span>Make Room</span></a>
+  <ul>
+    {LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+  <p>© {new Date().getFullYear()} {OWNER}</p>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 32px var(--gutter);
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 28px;
+    max-width: 760px;
+  }
+  ul a {
+    display: block;
+    padding: 6px 0;
+  }
+  .brand {
+    min-height: 34px;
+  }
+  ul a:hover {
+    color: var(--ink);
+  }
+  p {
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    footer {
+      flex-direction: column;
+      gap: 20px;
+    }
+    ul {
+      justify-content: flex-start;
+    }
+  }
+</style>

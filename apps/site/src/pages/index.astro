@@ -1,0 +1,411 @@
+---
+import { Image } from 'astro:assets'
+import view3d from '../assets/app/2bhk-3d-crop.png'
+import viewPlan from '../assets/app/2bhk-plan-crop.png'
+import viewWalk from '../assets/app/2bhk-walk-canvas.png'
+import room from '../assets/app/studio-walk-canvas.png'
+import AgentLogo from '../components/AgentLogo.astro'
+import Closing from '../components/Closing.astro'
+import Download from '../components/Download.astro'
+import Faq from '../components/Faq.astro'
+import Footer from '../components/Footer.astro'
+import HeroDemo from '../components/HeroDemo.astro'
+import Nav from '../components/Nav.astro'
+import UseCaseTiles from '../components/UseCaseTiles.astro'
+import { AGENTS } from '../config'
+import Base from '../layouts/Base.astro'
+import { appSchema, faqSchema } from '../lib/schema'
+
+const title = 'Make Room: AI floor plan and 3D room design app for Mac'
+const description =
+  'Draw floor plans and rooms in 3D on your Mac, by hand or with your AI agent. Works with Claude Code, Cursor, Codex and other AI agents. Check every size, then walk through the room.'
+
+const VIEWS = [
+  {
+    image: view3d,
+    alt: 'A two bedroom flat in 3D, with room names and sizes',
+    title: 'Draw it',
+    text: 'Walls, doors, windows and furniture, by hand or by asking. Start from 15 templates or a photo of a floor plan.',
+  },
+  {
+    image: viewPlan,
+    alt: 'The same flat as a measured floor plan',
+    title: 'Check it',
+    text: 'Every size is real. Make Room measures as you go and tells you when a walkway is too tight or two things overlap.',
+  },
+  {
+    image: viewWalk,
+    alt: 'The living room of the flat seen from inside at eye height',
+    title: 'Walk through it',
+    text: 'Stand inside at eye height, with daylight through the windows. Then share it as one file that opens on any phone.',
+  },
+]
+
+const PROMPTS = [
+  'Draw a 1 bedroom flat of about 600 sq ft.',
+  'Draw this floor plan in 3D. Here is the picture.',
+  'Fit a desk and a bookshelf in the second bedroom, and keep the walkways clear.',
+]
+
+const FAQ = [
+  {
+    q: 'Is there an AI that can draw floor plans?',
+    a: 'Yes. In Make Room an AI agent draws the plan as real walls, doors, windows and furniture with real sizes. You can change any part by hand afterwards.',
+  },
+  {
+    q: 'Do I need an AI agent to use Make Room?',
+    a: 'No. You can draw everything by hand. An agent is another way to draw, on the same design.',
+  },
+  {
+    q: 'Which AI agents work with Make Room?',
+    a: 'Any agent that supports MCP. Make Room sets up Claude Code, Cursor and Codex for you from its Home screen. For others, add its local address.',
+  },
+  {
+    q: 'Is this floor plan software for Mac?',
+    a: 'Yes. Make Room is a Mac app for Apple silicon, on macOS 13 or later. It draws floor plans in 2D and 3D and runs on your own computer.',
+  },
+  {
+    q: 'Is Make Room free?',
+    a: 'Yes. Make Room is free to download and use. If you use an AI agent, you bring your own, on whatever plan you already have for it.',
+  },
+  {
+    q: 'Can I turn a picture of a floor plan into 3D?',
+    a: 'Yes. Import the picture, mark one distance you know to set the scale, and trace the walls. Or give the picture to your agent and ask it to draw the plan.',
+  },
+  {
+    q: 'Where are my designs kept?',
+    a: 'In a folder on your Mac. Each design is one file that you can copy, back up or send.',
+  },
+  {
+    q: 'How do I share a design?',
+    a: 'Export a 3D viewer as a single file that opens in any browser, on phones too. You can also export a picture, a one-page plan as a PDF, a parts list, or a 3D model for other apps.',
+  },
+]
+---
+
+<Base title={title} description={description} schema={[appSchema(description), faqSchema(FAQ)]}>
+  <div class="hero">
+    <div class="backdrop">
+      <Image
+        class="room"
+        src={room}
+        alt=""
+        widths={[900, 1440, 2200]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="veil"></div>
+    </div>
+    <Nav />
+    <div class="heading">
+      <h1 class="display">Design any space <br />with your agent.</h1>
+      <p class="lede">
+        The AI floor plan and 3D room design app for Mac. Draw it yourself, or connect Claude Code, Cursor or
+        Codex and watch it draw with you.
+      </p>
+      <Download />
+    </div>
+    <div class="stage">
+      <HeroDemo />
+      <p class="demo-note">You ask in your agent, with Make Room open. The design changes while you watch.</p>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="split">
+      <p class="side label">What it is</p>
+      <p class="main statement">
+        Make Room is a floor plan and 3D room design app that you and your AI agent use together.{' '}
+        <span>
+          Start from one of 15 templates or draw your own walls. Or say what you want and let your agent draw
+          it. Check every size, then walk through it.
+        </span>
+      </p>
+    </div>
+
+    <ol class="views">
+      {
+        VIEWS.map((v, i) => (
+          <li>
+            <div class="frame">
+              <Image
+                src={v.image}
+                alt={v.alt}
+                widths={[440, 880, 1320]}
+                sizes="(max-width: 900px) calc(100vw - 48px), 430px"
+                loading="lazy"
+              />
+            </div>
+            <h2>
+              <span class="mono">0{i + 1}</span>
+              {v.title}
+            </h2>
+            <p>{v.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="block agent">
+      <div class="text">
+        <h2 class="h2">Your agent draws in the same file you do.</h2>
+        <p>
+          Connect Claude Code, Cursor, Codex or any MCP agent once. Then ask in plain words. You see every wall
+          and chair appear as it's drawn, you can stop it at any point, and one undo takes back its whole run.
+        </p>
+        <ul class="chips">
+          {
+            AGENTS.map((a) => (
+              <li>
+                <AgentLogo id={a.id} size={18} />
+                {a.label}
+              </li>
+            ))
+          }
+          <li class="any">Any MCP agent</li>
+        </ul>
+      </div>
+      <div class="asks">
+        <p class="small">Things people ask</p>
+        <ul>
+          {PROMPTS.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="block make" id="what-you-can-make">
+      <div class="head">
+        <h2 class="h2">Homes first. Anything else too.</h2>
+        <p class="muted">Every picture here was drawn in Make Room, from a template you can open.</p>
+      </div>
+      <UseCaseTiles />
+    </section>
+
+    <Faq items={FAQ} />
+  </main>
+
+  <Closing />
+  <Footer />
+</Base>
+
+<style>
+  /* Hero: the app window in a room the app drew. The room stops partway down the window, so the window
+     crosses from the room onto the page below. */
+  .hero {
+    --cross: clamp(90px, 21vw, 330px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--panel);
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0 0 var(--cross) 0;
+    overflow: hidden;
+    background: #d9d8d5;
+  }
+  .backdrop > :global(.room) {
+    position: absolute;
+    left: 50%;
+    top: -60px;
+    width: max(2100px, 146vw);
+    max-width: none;
+    /* Tall enough to reach the bottom edge at every width. */
+    min-height: calc(100% + 60px);
+    object-fit: cover;
+    object-position: top;
+    transform: translateX(-50%);
+  }
+  .veil {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 600px;
+    background: linear-gradient(
+      180deg,
+      rgba(246, 245, 241, 0.96) 0%,
+      rgba(246, 245, 241, 0.9) 55%,
+      rgba(246, 245, 241, 0) 100%
+    );
+  }
+  .heading {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 72px var(--pad) 0;
+    text-align: center;
+  }
+  .heading .lede {
+    max-width: 600px;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 56px var(--pad) 0;
+  }
+  .demo-note {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .stage :global(.window) {
+    width: min(1280px, 100%);
+  }
+
+  /* Three views */
+  .views {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .views .frame {
+    aspect-ratio: 426 / 300;
+    margin-bottom: 18px;
+  }
+  .views h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .views h2 .mono {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--faint);
+  }
+  .views p {
+    padding: 6px 0 0 28px;
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--muted);
+  }
+
+  /* With your agent */
+  .agent {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+  }
+  .agent .text {
+    width: 530px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .agent .text > p {
+    line-height: 26px;
+    color: var(--muted);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .chips li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 10px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .chips .any {
+    padding: 0 14px;
+    background: none;
+    border-style: dashed;
+    color: var(--muted);
+  }
+  .asks {
+    flex: 1;
+    min-width: 0;
+  }
+  .asks .small {
+    padding-bottom: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .asks ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .asks li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .asks li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* What you can make */
+  .make {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    scroll-margin-top: 24px;
+  }
+  .make .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 32px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+
+  @media (max-width: 1000px) {
+    .agent {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .agent .text {
+      width: auto;
+    }
+    .asks {
+      width: 100%;
+    }
+  }
+  @media (max-width: 700px) {
+    .views {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  @media (max-width: 900px) {
+    .heading {
+      padding-top: 48px;
+    }
+    .stage {
+      padding: 40px var(--pad) 0;
+    }
+  }
+</style>

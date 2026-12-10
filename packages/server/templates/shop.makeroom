@@ -1,0 +1,65 @@
+<makeroom-design units="ft" ceiling="11ft">
+  <makeroom-type name="shelf-unit" label="Shelf unit" group="Shop">
+    <makeroom-setting name="width" kind="length" default="8ft"></makeroom-setting>
+    <makeroom-setting name="height" kind="length" default="4ft 6in"></makeroom-setting>
+    <makeroom-setting name="shelves" kind="number" default="3"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="oak-light"></makeroom-setting>
+    <makeroom-box x="0" y="0" z="0" w="width" d="2ft 6in" h="5in" material="material"></makeroom-box>
+    <makeroom-box x="0" y="1ft 2.5in" z="5in" w="width" d="1in" h="height - 5in" material="laminate-white"></makeroom-box>
+    <makeroom-box repeat="2" x="i * (width - 1in)" y="0" z="5in" w="1in" d="2ft 6in" h="height - 5in" material="material"></makeroom-box>
+    <makeroom-box repeat="shelves" x="1in" y="2in" z="5in + (i + 1) * (height - 9in) / (shelves + 1)" w="width - 2in" d="2ft 2in" h="1in" material="material"></makeroom-box>
+    <makeroom-box repeat="shelves + 1" x="6in" y="4in" z="6in + i * (height - 9in) / (shelves + 1)" w="width - 1ft" d="8in" h="7in" material="fabric-linen"></makeroom-box>
+    <makeroom-box repeat="shelves + 1" x="6in" y="1ft 6in" z="6in + i * (height - 9in) / (shelves + 1)" w="width - 1ft" d="8in" h="7in" material="fabric-sage"></makeroom-box>
+  </makeroom-type>
+  <makeroom-room id="floor" name="Shop floor" x="0" y="0" width="34ft" depth="25ft" floor="concrete">
+    <makeroom-shelf-unit x="7ft" y="8.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="7ft" y="16.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="13ft" y="8.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="13ft" y="16.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="19ft" y="8.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="19ft" y="16.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="25ft" y="8.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-shelf-unit x="25ft" y="16.5ft" rotate="90"></makeroom-shelf-unit>
+    <makeroom-bookshelf x="0.9ft" y="4.5ft" rotate="270" width="6ft" shelves="5"></makeroom-bookshelf>
+    <makeroom-bookshelf x="0.9ft" y="11ft" rotate="270" width="6ft" shelves="5"></makeroom-bookshelf>
+    <makeroom-bookshelf x="0.9ft" y="17.5ft" rotate="270" width="6ft" shelves="5"></makeroom-bookshelf>
+    <makeroom-counter name="Cash counter" x="30ft" y="19.5ft" rotate="90" length="5ft" material="walnut" top="oak-light"></makeroom-counter>
+    <makeroom-plant x="32.4ft" y="23.2ft" size="large"></makeroom-plant>
+  </makeroom-room>
+  <makeroom-room id="fit1" name="Fitting 1" x="34ft" y="0" width="5ft" depth="5ft" label="false">
+    <makeroom-box name="Bench" x="2.5ft" y="1ft" width="3ft" depth="1ft 2in" height="1ft 6in" material="walnut"></makeroom-box>
+  </makeroom-room>
+  <makeroom-room id="fit2" name="Fitting 2" x="39ft" y="0" width="5ft" depth="5ft" label="false">
+    <makeroom-box name="Bench" x="2.5ft" y="1ft" width="3ft" depth="1ft 2in" height="1ft 6in" material="walnut"></makeroom-box>
+  </makeroom-room>
+  <makeroom-room id="lobby" name="Fitting rooms" x="34ft" y="5ft" width="10ft" depth="5ft">
+    <makeroom-chair x="8.7ft" y="4ft" rotate="90"></makeroom-chair>
+  </makeroom-room>
+  <makeroom-room id="stock" name="Stock room" x="34ft" y="10ft" width="10ft" depth="15ft" floor="concrete">
+    <makeroom-bookshelf x="9.1ft" y="3.6ft" rotate="90" width="6ft"></makeroom-bookshelf>
+    <makeroom-bookshelf x="9.1ft" y="10ft" rotate="90" width="6ft"></makeroom-bookshelf>
+    <makeroom-box name="Cartons" x="2ft" y="13ft" width="2ft 6in" depth="2ft" height="2ft" material="oak-light"></makeroom-box>
+    <makeroom-box name="Cartons" x="4.8ft" y="13.2ft" width="2ft" depth="1ft 8in" height="1ft 4in" material="oak-light"></makeroom-box>
+  </makeroom-room>
+  <makeroom-group id="walls" name="Walls">
+    <makeroom-wall id="w1" x1="0" y1="0" x2="44ft" y2="0" thickness="9in"></makeroom-wall>
+    <makeroom-wall id="w2" x1="44ft" y1="0" x2="44ft" y2="25ft" thickness="9in"></makeroom-wall>
+    <makeroom-wall id="w3" x1="44ft" y1="25ft" x2="0" y2="25ft" thickness="9in">
+      <makeroom-window offset="11ft" width="7ft" sill="1.5ft" height="6.5ft"></makeroom-window>
+      <makeroom-door name="Front door" offset="20ft" width="4ft"></makeroom-door>
+      <makeroom-window offset="26ft" width="8ft" sill="1.5ft" height="6.5ft"></makeroom-window>
+      <makeroom-window offset="35ft" width="7ft" sill="1.5ft" height="6.5ft"></makeroom-window>
+    </makeroom-wall>
+    <makeroom-wall id="w4" x1="0" y1="25ft" x2="0" y2="0" thickness="9in"></makeroom-wall>
+    <makeroom-wall id="w5" x1="34ft" y1="0" x2="34ft" y2="25ft">
+      <makeroom-opening offset="6ft" width="3ft"></makeroom-opening>
+      <makeroom-door name="Stock room door" offset="13ft" width="3ft"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w6" x1="34ft" y1="5ft" x2="44ft" y2="5ft">
+      <makeroom-door offset="1.25ft" width="2.5ft"></makeroom-door>
+      <makeroom-door offset="6.25ft" width="2.5ft"></makeroom-door>
+    </makeroom-wall>
+    <makeroom-wall id="w7" x1="39ft" y1="0" x2="39ft" y2="5ft"></makeroom-wall>
+    <makeroom-wall id="w8" x1="34ft" y1="10ft" x2="44ft" y2="10ft"></makeroom-wall>
+  </makeroom-group>
+</makeroom-design>

@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- The picture shown when a link to a Make Room page is shared. One layout for every page: og/make.mjs
+     opens this file once per page, with that page's headline, first line and picture in the address. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Inter;
+    font-weight: 100 900;
+    src: url(../../../node_modules/.pnpm/@fontsource-variable+inter@5.3.0/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);
+  }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background: #f4f2ec; color: #23282b; font-family: Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .words {
+    position: absolute; z-index: 1; left: 72px; top: 64px; bottom: 60px; width: 500px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { margin: 0 0 22px; font-size: 62px; line-height: 66px; font-weight: 700; letter-spacing: -0.035em; }
+  p { margin: 0; width: 440px; font-size: 25px; line-height: 35px; color: #586063; }
+  /* The same button and line as the landing page. */
+  .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 20px; color: #586063; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 30px; border-radius: 16px;
+    background: #23282b; color: #fbfaf6; font-size: 22px; font-weight: 500;
+  }
+  .btn svg { position: relative; top: -1px; }
+  .cta b { font-weight: 500; color: #23282b; }
+  img { position: absolute; }
+  /* A capture on the page's own background colour sits straight on the picture, against the bottom edge,
+     because most captures are cut off along their own bottom edge. */
+  img.bare { right: -20px; bottom: 0; width: 660px; }
+  /* A capture that is whole, with space all round it. */
+  img.center { right: 2px; top: 50%; transform: translateY(-50%); }
+  /* A capture with its own background, such as Walk: it gets a frame and runs off the right edge. */
+  img.frame {
+    left: 600px; top: 50%; transform: translateY(-50%); height: 420px;
+    border-radius: 18px; border: 1px solid #dedad0; box-shadow: 0 24px 60px rgba(35, 40, 43, 0.12);
+  }
+</style>
+<div class="words">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="60 60 1080 1080" fill="currentColor">
+      <path d="m916.11 74.242c-2.2422-1.2227-4.8125-1.7148-7.4023-1.332l-772.12 108.53 156.9 85.332 776.06-109.05z" />
+      <path d="m120.76 1031.5c-0.011718 4.4023 2.3984 8.4609 6.2773 10.57l150.93 82.105 1.2461-837.8-156.9-85.332z" />
+      <path d="m303.19 289.63-1.2461 837.59 765.42-107.58c5.9023-0.82812 10.309-5.8789 10.32-11.855l1.5352-827.2zm580.92 535.93c0 0.3125-0.14453 0.57422-0.16797 0.88672-0.011718 0.097656-0.035156 0.17969-0.046874 0.26562-0.55078 5.4375-4.6094 9.9375-10.117 10.703l-387.98 54.527c-0.5625 0.085938-1.1289 0.12109-1.6797 0.12109-6.4922 0-12-5.543-12-12.023l0.76953-418.75c0.011719-5.9766 4.4141-11.027 10.32-11.855l387.99-54.539c3.5156-0.49219 6.9492 0.55078 9.5625 2.832 2.6172 2.293 4.1289 5.5938 4.1172 9.0703z" />
+      <path d="m496.34 758.83-0.20312 107.44 338.3-47.547-156.9-85.355z" />
+      <path d="m703.25 720.02 156.9 85.344 0.70703-384.78-157.09 22.078z" />
+    </svg>
+    Make Room
+  </div>
+  <div>
+    <h1 id="h"></h1>
+    <p id="p"></p>
+  </div>
+  <div class="cta">
+    <span class="btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+      </svg>
+      Download for Mac
+    </span>
+    <span>Works with <b>Claude Code</b>, <b>Cursor</b>, <b>Codex</b></span>
+  </div>
+</div>
+<img id="i" alt="" />
+<script>
+  const q = new URLSearchParams(location.search)
+  const h = document.getElementById('h')
+  h.textContent = q.get('h')
+  document.getElementById('p').textContent = q.get('p')
+  const i = document.getElementById('i')
+  i.src = q.get('img')
+  i.className = q.get('look') || 'bare'
+  if (q.get('w')) i.style.width = `${q.get('w')}px`
+  // A long headline gets smaller until it fits in three lines.
+  document.fonts.ready.then(() => {
+    let size = 62
+    while (h.offsetHeight > 3 * size * 1.07 && size > 44) {
+      size -= 2
+      h.style.fontSize = `${size}px`
+      h.style.lineHeight = `${Math.round(size * 1.065)}px`
+    }
+  })
+</script>

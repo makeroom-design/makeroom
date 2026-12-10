@@ -1,0 +1,77 @@
+{
+  "name": "@makeroom/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.mjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "package": "node build.mjs && node package.mjs"
+  },
+  "devDependencies": {
+    "@makeroom/server": "workspace:*",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "electron-updater": "6.8.11",
+    "esbuild": "0.28.2"
+  },
+  "description": "A 3D design app that people and AI agents both draw in.",
+  "author": "Make Room",
+  "updates": {
+    "feed": "",
+    "site": ""
+  },
+  "build": {
+    "appId": "design.makeroom.app",
+    "productName": "Make Room",
+    "copyright": "Copyright © 2026 Syed Fazle Rahman",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "package.json",
+      "release-notes.md"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "../../packages/server/templates",
+        "to": "templates"
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Make-Room-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Make Room ${version}"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "makeroom",
+          "shape"
+        ],
+        "name": "Make Room Design",
+        "role": "Editor",
+        "rank": "Owner",
+        "icon": "build/makeroom-file.icns"
+      }
+    ]
+  }
+}

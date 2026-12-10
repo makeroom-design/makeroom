@@ -1,0 +1,18 @@
+<makeroom-design units="ft" ceiling="9ft">
+  <makeroom-room id="bath" name="Bathroom" x="0" y="0" width="9ft" depth="6ft" floor="tile-grey">
+    <makeroom-tub x="2.8ft" y="1.5ft"></makeroom-tub>
+    <makeroom-toilet x="7.65ft" y="1.45ft" rotate="90"></makeroom-toilet>
+    <makeroom-basin x="1.5ft" y="5ft" rotate="180" width="2.5ft"></makeroom-basin>
+    <makeroom-box name="Mirror" x="1.5ft" y="5.7ft" z="4ft" width="2ft" depth="1in" height="2ft 6in" material="mirror"></makeroom-box>
+    <makeroom-washer x="7.7ft" y="4.75ft" rotate="180"></makeroom-washer>
+    <makeroom-box name="Shelf" x="7.7ft" y="5.3ft" z="4ft 6in" width="2ft" depth="10in" height="1.5in" material="oak-light"></makeroom-box>
+  </makeroom-room>
+  <makeroom-wall id="w1" x1="0" y1="0" x2="9ft" y2="0" thickness="6in"></makeroom-wall>
+  <makeroom-wall id="w2" x1="9ft" y1="0" x2="9ft" y2="6ft" thickness="6in">
+    <makeroom-window offset="2.6ft" width="1.8ft" sill="5ft" height="1.5ft"></makeroom-window>
+  </makeroom-wall>
+  <makeroom-wall id="w3" x1="9ft" y1="6ft" x2="0" y2="6ft" thickness="6in">
+    <makeroom-door offset="3.1ft" width="2.5ft"></makeroom-door>
+  </makeroom-wall>
+  <makeroom-wall id="w4" x1="0" y1="6ft" x2="0" y2="0" thickness="6in"></makeroom-wall>
+</makeroom-design>

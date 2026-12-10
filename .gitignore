@@ -1,0 +1,11 @@
+node_modules
+dist
+designs
+.DS_Store
+*.log
+.vite
+bench/out
+apps/web/public/viewer.js
+release
+apps/desktop/build/makeroom-file.iconset
+.astro

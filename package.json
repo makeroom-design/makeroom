@@ -1,0 +1,35 @@
+{
+  "name": "makeroom-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "pnpm --filter @makeroom/web build && tsx packages/server/src/cli.ts",
+    "makeroom": "tsx packages/server/src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "desktop": "pnpm --filter @makeroom/web build && pnpm --filter @makeroom/desktop start",
+    "package": "pnpm --filter @makeroom/web build && pnpm --filter @makeroom/desktop package",
+    "test:app": "pnpm --filter @makeroom/web build && pnpm --filter @makeroom/desktop build && vitest run --config vitest.app.config.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "26.6.11",
+    "@types/ws": "8.18.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "ws": "8.23.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

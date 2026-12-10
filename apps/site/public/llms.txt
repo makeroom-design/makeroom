@@ -1,0 +1,27 @@
+# Make Room
+
+> Make Room is a floor plan and 3D room design app for Mac that a person and an AI agent use together.
+> The person draws by hand; the agent draws from plain-language requests; both work in the same design
+> file at the same time.
+
+- Price: free.
+- Platform: macOS 13 or later, on Apple silicon. It runs on the person's own computer and keeps designs in a folder there.
+- Agents: any agent that supports MCP. Make Room sets up Claude Code, Cursor and Codex from its Home screen.
+- Views: Plan (measured 2D), 3D, and Walk (inside the design at eye height).
+- Checks: it flags walkways that are too narrow, parts that overlap, parts pushed through a wall, and parts
+  that stick out of their room.
+- Templates: 15, in four kinds: homes, single rooms, places of work, and things built from shapes.
+- Export: a one-file 3D web viewer, a picture, a one-page plan as a PDF, a parts list, and a 3D model file.
+
+## Pages
+
+- [Kitchen planner](/kitchen-planner): plan a kitchen in 3D at real sizes.
+- [Closet design tool](/closet-design-tool): size a fitted wardrobe by width, bays and drawers.
+- [Deck designer](/deck-designer): design a deck with a pergola.
+- [Restaurant floor plan](/restaurant-floor-plan): lay out a restaurant or café.
+- [Office layout planner](/office-layout-planner): place desks and rooms.
+- [Bathroom planner](/bathroom-planner): fit a tub, basin and toilet in a small room.
+- [Floor plan software for Mac](/floor-plan-software-mac): what makes it a Mac app.
+- [Floor plan to 3D](/floor-plan-to-3d): turn a picture of a plan into a 3D model.
+- [How to draw a floor plan](/guides/how-to-draw-a-floor-plan): six steps.
+- [What's new](/whats-new): every change, newest first.

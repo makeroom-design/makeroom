@@ -1,0 +1,34 @@
+<makeroom-design units="ft" ceiling="9ft">
+  <makeroom-type name="bar-stool" label="Bar stool" group="Kitchen">
+    <makeroom-setting name="height" kind="length" default="2ft 2in"></makeroom-setting>
+    <makeroom-setting name="material" kind="material" default="walnut"></makeroom-setting>
+    <makeroom-cylinder x="0" y="0" z="0" diameter="1ft" h="1in" material="steel"></makeroom-cylinder>
+    <makeroom-cylinder x="0" y="0" z="1in" diameter="2in" h="height - 3in" material="steel"></makeroom-cylinder>
+    <makeroom-cylinder x="0" y="0" z="height - 2in" diameter="1ft 2in" h="2in" material="material"></makeroom-cylinder>
+  </makeroom-type>
+  <makeroom-room id="kitchen" name="Kitchen" x="0" y="0" width="14ft" depth="12ft" floor="tile-vitrified">
+    <makeroom-counter x="5.35ft" y="1.25ft" length="10.2ft"></makeroom-counter>
+    <makeroom-sink x="7ft" y="1.25ft"></makeroom-sink>
+    <makeroom-wall-cabinet x="2.5ft" y="0.8ft" width="4ft"></makeroom-wall-cabinet>
+    <makeroom-fridge x="12.2ft" y="1.42ft"></makeroom-fridge>
+    <makeroom-counter x="1.25ft" y="6.4ft" rotate="270" length="8ft"></makeroom-counter>
+    <makeroom-hob x="1.25ft" y="6.4ft" rotate="270"></makeroom-hob>
+    <makeroom-wall-cabinet x="0.8ft" y="6.4ft" rotate="270" width="3ft" mount="5ft 6in" height="1ft 4in"></makeroom-wall-cabinet>
+    <makeroom-counter name="Island" x="7.8ft" y="6.95ft" length="5ft" depth="2.5ft" material="walnut" top="marble-white"></makeroom-counter>
+    <makeroom-bar-stool x="6.3ft" y="8.95ft"></makeroom-bar-stool>
+    <makeroom-bar-stool x="7.8ft" y="8.95ft"></makeroom-bar-stool>
+    <makeroom-bar-stool x="9.3ft" y="8.95ft"></makeroom-bar-stool>
+    <makeroom-pendant x="7.8ft" y="6.95ft" count="3" spacing="1ft 8in"></makeroom-pendant>
+    <makeroom-plant x="1.1ft" y="11.1ft" size="small"></makeroom-plant>
+  </makeroom-room>
+  <makeroom-wall id="w1" x1="0" y1="0" x2="14ft" y2="0" thickness="6in">
+    <makeroom-window offset="5ft" width="4ft" sill="3.5ft" height="3.5ft"></makeroom-window>
+  </makeroom-wall>
+  <makeroom-wall id="w2" x1="14ft" y1="0" x2="14ft" y2="12ft" thickness="6in">
+    <makeroom-window offset="5ft" width="4ft"></makeroom-window>
+  </makeroom-wall>
+  <makeroom-wall id="w3" x1="14ft" y1="12ft" x2="0" y2="12ft" thickness="6in">
+    <makeroom-door offset="1ft" width="3ft"></makeroom-door>
+  </makeroom-wall>
+  <makeroom-wall id="w4" x1="0" y1="12ft" x2="0" y2="0" thickness="6in"></makeroom-wall>
+</makeroom-design>

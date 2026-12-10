@@ -1,0 +1,227 @@
+---
+import { Image } from 'astro:assets'
+import plan from '../../assets/app/2bhk-plan-crop.png'
+import flat from '../../assets/templates/2bhk.png'
+import Closing from '../../components/Closing.astro'
+import Download from '../../components/Download.astro'
+import Footer from '../../components/Footer.astro'
+import Nav from '../../components/Nav.astro'
+import Base from '../../layouts/Base.astro'
+
+const title = 'How to draw a floor plan, in six steps | Make Room'
+const description =
+  'To draw a floor plan, measure each wall, draw the outline to scale, add doors and windows, then place furniture at its real size. Six steps, with what to watch for.'
+
+const STEPS = [
+  {
+    title: 'Measure the room',
+    text: 'Measure every wall from corner to corner, and write the numbers on a rough sketch. Note where each door and window starts, how wide it is, and the ceiling height.',
+  },
+  {
+    title: 'Draw the outside walls to scale',
+    text: 'Start in one corner and draw each wall at its measured length. On paper, pick a scale such as 1 inch to 4 feet. In Make Room, press W, click, type the length and press Enter.',
+    figure: true,
+  },
+  {
+    title: 'Add the inside walls, doors and windows',
+    text: 'Divide the outline into rooms. Put each door and window at its measured distance from the corner. Mark which way each door swings.',
+  },
+  {
+    title: 'Place furniture at its real size',
+    text: 'Draw the big pieces first: beds, sofas, tables, kitchen counters. Use their true width and depth. A plan with furniture drawn too small is the most common mistake.',
+  },
+  {
+    title: 'Check the walkways',
+    text: 'Leave about 3 feet (90 cm) for the paths people walk most. Make Room checks this for you and lists every gap that is too tight.',
+  },
+  {
+    title: 'Look at it in 3D',
+    text: 'A plan can look right from above and still feel wrong at eye height. Switch to Walk and stand in each room before you commit.',
+  },
+]
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to draw a floor plan',
+  description,
+  step: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+}
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={[schema]}
+  picture="how-to-draw-a-floor-plan"
+  pictureAlt="Make Room: the plan of a 2 bedroom flat, with the words How to draw a floor plan"
+>
+  <div class="head">
+    <Nav />
+    <div class="intro">
+      <p class="label">Guide</p>
+      <h1 class="display small">How to draw a floor plan</h1>
+      <p class="lede">
+        To draw a floor plan, measure each wall, draw the outline to scale, add doors and windows, then place
+        furniture at its real size. Here is each step, with what to watch for.
+      </p>
+    </div>
+  </div>
+
+  <main class="article">
+    <ol>
+      {
+        STEPS.map((s, i) => (
+          <li>
+            <span class="mono">0{i + 1}</span>
+            <div>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+              {s.figure && (
+                <figure>
+                  <div class="frame">
+                    <Image
+                      src={plan}
+                      alt="Floor plan of a two bedroom flat in Make Room, with room names and sizes"
+                      widths={[720, 1440, 1840]}
+                      sizes="(max-width: 900px) calc(100vw - 48px), 712px"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>A finished plan in Make Room. Each room shows its name and size.</figcaption>
+                </figure>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <aside>
+      <Image src={flat} alt="A two bedroom flat in 3D" width={520} loading="lazy" />
+      <h2>Or skip the drawing</h2>
+      <p>
+        Tell your agent the room sizes and let it draw the plan in Make Room. Then fix what you don't like by
+        hand.
+      </p>
+      <Download bare />
+    </aside>
+  </main>
+
+  <Closing />
+  <Footer />
+</Base>
+
+<style>
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 72px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(760px, 100%);
+    padding: 96px var(--pad) 0;
+  }
+  .intro .lede {
+    font-size: 20px;
+    line-height: 31px;
+    color: var(--ink-soft);
+  }
+  .article {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 72px;
+    padding: 80px var(--pad) 112px;
+  }
+  ol {
+    width: min(760px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  li {
+    display: flex;
+    gap: 20px;
+  }
+  li > .mono {
+    width: 28px;
+    flex-shrink: 0;
+    padding-top: 5px;
+    font-size: 14px;
+    color: var(--faint);
+  }
+  li h2 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  li p {
+    padding-top: 8px;
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--ink-soft);
+  }
+  figure {
+    padding-top: 28px;
+  }
+  figure .frame {
+    aspect-ratio: 712 / 440;
+  }
+  figcaption {
+    padding-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  aside {
+    position: sticky;
+    top: 24px;
+    width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  aside :global(img) {
+    width: 100%;
+    aspect-ratio: 256 / 170;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  aside h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  aside p {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--muted);
+  }
+  @media (max-width: 1100px) {
+    .article {
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      padding: 56px var(--pad) 72px;
+    }
+    aside {
+      position: static;
+      width: min(760px, 100%);
+    }
+    .intro {
+      padding-top: 56px;
+    }
+  }
+</style>

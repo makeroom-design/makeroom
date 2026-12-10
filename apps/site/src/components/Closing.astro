@@ -1,0 +1,48 @@
+---
+// The last call to download, over the app's own Walk picture of a room.
+import { Image } from 'astro:assets'
+import room from '../assets/app/studio-walk-canvas.png'
+import Download from './Download.astro'
+---
+
+<section class="closing">
+  <Image class="room" src={room} alt="" widths={[900, 1440, 2200]} sizes="100vw" loading="lazy" />
+  <div class="veil"></div>
+  <h2 class="display small">Make room for what's next.</h2>
+  <p class="lede">Open a template, or tell your agent what you want. Start with one room.</p>
+  <Download bare />
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 520px;
+    padding: 96px var(--pad);
+    text-align: center;
+    background: #d9d8d5;
+  }
+  .closing > :global(.room) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(246, 245, 241, 0.82);
+  }
+  h2,
+  p,
+  .closing > :global(.download) {
+    position: relative;
+  }
+</style>

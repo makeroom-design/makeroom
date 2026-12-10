@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/geist-mono'
+import '../styles/global.css'
+import { SITE_URL } from '../config'
+
+interface Props {
+  title: string
+  description: string
+  /** Structured data for search engines and AI answers, one object per script tag. */
+  schema?: object[]
+  /** Keep the page out of search results, for the not-found page. */
+  noindex?: boolean
+  /** The page's own link picture: its name in public/og, without ".png". Without one, the homepage's. */
+  picture?: string
+  /** What that picture shows, for people who cannot see it. */
+  pictureAlt?: string
+}
+const {
+  title,
+  description,
+  schema = [],
+  noindex = false,
+  picture: name,
+  pictureAlt = 'Make Room: a 2 bedroom flat drawn in 3D, with the words Design any space with your agent',
+} = Astro.props
+const canonical = SITE_URL ? new URL(Astro.url.pathname, SITE_URL).href : null
+// The picture shown when a link is shared. og/make.mjs makes one for each page. Apps that show previews
+// want a complete address, which exists once SITE_URL is set.
+const picture = `${SITE_URL}${name ? `/og/${name}.png` : '/og.png'}`
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Make Room" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pictureAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={picture} />
+    <meta name="theme-color" content="#f4f2ec" />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<makeroom-design units="ft" ceiling="9ft">
+  <makeroom-room id="office" name="Home office" x="0" y="0" width="12ft" depth="10ft">
+    <makeroom-rug x="5.2ft" y="6ft" width="6ft" depth="4ft" material="fabric-sage"></makeroom-rug>
+    <makeroom-desk x="5ft" y="1.25ft" width="5ft"></makeroom-desk>
+    <makeroom-chair x="5ft" y="3.3ft" rotate="180"></makeroom-chair>
+    <makeroom-box name="Screen" x="5ft" y="0.75ft" z="2ft 10in" width="2ft" depth="1in" height="1ft 2in" material="screen-black"></makeroom-box>
+    <makeroom-lamp x="1.1ft" y="1.1ft"></makeroom-lamp>
+    <makeroom-bookshelf x="11.25ft" y="2.4ft" rotate="90"></makeroom-bookshelf>
+    <makeroom-bookshelf x="11.25ft" y="5.5ft" rotate="90"></makeroom-bookshelf>
+    <makeroom-armchair x="2ft" y="8ft" rotate="180"></makeroom-armchair>
+    <makeroom-side-table x="4.3ft" y="8.7ft"></makeroom-side-table>
+    <makeroom-plant x="1.1ft" y="5.6ft" size="medium"></makeroom-plant>
+    <makeroom-pendant x="5.2ft" y="6ft"></makeroom-pendant>
+  </makeroom-room>
+  <makeroom-wall id="w1" x1="0" y1="0" x2="12ft" y2="0" thickness="6in">
+    <makeroom-window offset="3ft" width="4ft"></makeroom-window>
+  </makeroom-wall>
+  <makeroom-wall id="w2" x1="12ft" y1="0" x2="12ft" y2="10ft" thickness="6in"></makeroom-wall>
+  <makeroom-wall id="w3" x1="12ft" y1="10ft" x2="0" y2="10ft" thickness="6in">
+    <makeroom-door offset="1.5ft" width="3ft"></makeroom-door>
+  </makeroom-wall>
+  <makeroom-wall id="w4" x1="0" y1="10ft" x2="0" y2="0" thickness="6in">
+    <makeroom-window offset="2ft" width="4ft"></makeroom-window>
+  </makeroom-wall>
+</makeroom-design>
