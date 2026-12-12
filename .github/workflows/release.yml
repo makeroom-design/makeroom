@@ -1,0 +1,158 @@
+name: Release
+
+# Pushing a version tag such as v0.2.0 builds, signs, notarizes and publishes that version.
+# Three jobs, so each holds only what it needs:
+#   check    no secrets. Proves the tag is a real version on main and that the checks pass.
+#   build    the only job that sees the signing certificate and the notary key.
+#   publish  the only job that can write to the repository. It never sees the Apple credentials.
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the tag and run the checks
+    if: github.repository == 'makeroom-design/makeroom' && github.ref_type == 'tag'
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag
+        run: |
+          set -euo pipefail
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Not a version tag: $GITHUB_REF_NAME. Use the form v1.2.3." >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "The tag does not point at a commit on main." >&2
+            exit 1
+          fi
+          VERSION="${GITHUB_REF_NAME#v}"
+          APP_VERSION="$(node -p "require('./apps/desktop/package.json').version")"
+          if [[ "$APP_VERSION" != "$VERSION" ]]; then
+            echo "The tag says $VERSION and apps/desktop/package.json says $APP_VERSION." >&2
+            exit 1
+          fi
+          if [[ ! -s apps/desktop/release-notes.md ]]; then
+            echo "apps/desktop/release-notes.md is missing or empty. Write what changed, one line each." >&2
+            exit 1
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Lint, types and tests
+        run: pnpm check
+
+  build:
+    name: Build, sign and notarize
+    needs: check
+    if: github.repository == 'makeroom-design/makeroom' && github.ref_type == 'tag'
+    runs-on: macos-15
+    timeout-minutes: 45
+    environment: release-signing
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Set up signing
+        env:
+          SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+          NOTARY_API_KEY_P8: ${{ secrets.NOTARY_API_KEY_P8 }}
+        run: ./scripts/ci-signing.sh
+
+      - name: Build, sign and notarize
+        env:
+          REQUIRE_SIGNING: "1"
+          APPLE_API_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: pnpm package
+
+      - name: Check that macOS will open it
+        run: |
+          set -euo pipefail
+          APP="apps/desktop/release/mac-arm64/Make Room.app"
+          codesign --verify --deep --strict "$APP"
+          xcrun stapler validate "$APP"
+          spctl --assess --type execute -vv "$APP" 2>&1 | tee "$RUNNER_TEMP/spctl.txt"
+          grep -q "source=Notarized Developer ID" "$RUNNER_TEMP/spctl.txt"
+
+      - name: Gather the release files
+        run: |
+          set -euo pipefail
+          mkdir release-files
+          cp apps/desktop/release/*.dmg apps/desktop/release/*.zip apps/desktop/release/*.blockmap \
+             apps/desktop/release/latest-mac.yml release-files/
+          cp apps/desktop/release-notes.md release-files/release-notes.md
+          cd release-files
+          shasum -a 256 ./*.dmg ./*.zip ./*.blockmap ./latest-mac.yml ./release-notes.md > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.ref_name }}
+          path: release-files
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish the release
+    needs: build
+    if: github.repository == 'makeroom-design/makeroom' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Creates the release. This job never receives the Apple credentials.
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ github.ref_name }}
+          path: release-files
+
+      - name: Check the files arrived whole
+        working-directory: release-files
+        run: sha256sum -c SHA256SUMS
+
+      - name: Publish
+        working-directory: release-files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Make Room ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md \
+            ./*.dmg ./*.zip ./*.blockmap ./latest-mac.yml ./SHA256SUMS

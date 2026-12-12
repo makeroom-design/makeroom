@@ -4,8 +4,11 @@
 // credentials stored there too it is notarized, so it opens on any Mac without a warning. Without the
 // certificate the build still works: the app is signed only for this Mac, as before.
 //
-// Nothing secret lives in this repo. The certificate and the notary password stay in Keychain:
+// Nothing secret lives in this repo. On a Mac, the certificate and the notary password stay in Keychain:
 //   xcrun notarytool store-credentials makeroom-notary --apple-id <you> --team-id <TEAMID>
+// On GitHub, the release workflow hands over a notary key as APPLE_API_KEY, APPLE_API_KEY_ID and
+// APPLE_API_ISSUER, and sets REQUIRE_SIGNING=1 so a build that is not signed and notarized stops here
+// and is never published.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { Arch, build, Platform } from 'electron-builder'
@@ -22,10 +25,19 @@ function quiet(cmd, args) {
 
 const identities = quiet('security', ['find-identity', '-v', '-p', 'codesigning']) ?? ''
 const signer = /"(Developer ID Application: [^"]+)"/.exec(identities)?.[1]
+const apiKey = !!(process.env.APPLE_API_KEY && process.env.APPLE_API_KEY_ID && process.env.APPLE_API_ISSUER)
 // Asking Apple for this profile's history is the cheapest way to learn the stored credentials work.
 const notary = signer
-  ? quiet('xcrun', ['notarytool', 'history', '--keychain-profile', PROFILE]) !== null
+  ? apiKey || quiet('xcrun', ['notarytool', 'history', '--keychain-profile', PROFILE]) !== null
   : false
+if (process.env.REQUIRE_SIGNING === '1' && !(signer && notary)) {
+  console.error(
+    signer
+      ? 'This build must be notarized, and no working notary credentials were found. Stopping.'
+      : 'This build must be signed, and no Developer ID Application certificate was found. Stopping.',
+  )
+  process.exit(1)
+}
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const base = pkg.build
@@ -48,10 +60,11 @@ const mac = signer
     }
   : { ...base.mac, identity: '-', hardenedRuntime: false, notarize: false }
 
-if (notary) process.env.APPLE_KEYCHAIN_PROFILE = PROFILE
+// The notary key from the environment is picked up as it is. Otherwise the Keychain profile is named.
+if (notary && !apiKey) process.env.APPLE_KEYCHAIN_PROFILE = PROFILE
 console.log(
   signer
-    ? `Signing as ${signer}. ${notary ? 'Apple will notarize it.' : `Not notarizing: no working "${PROFILE}" credentials in Keychain.`}`
+    ? `Signing as ${signer}. ${notary ? 'Apple will notarize it.' : `Not notarizing: no notary key in the environment and no working "${PROFILE}" credentials in Keychain.`}`
     : 'No Developer ID certificate in Keychain. Building unsigned: other Macs will warn before opening it.',
 )
 
