@@ -1,0 +1,13 @@
+// How Cloudflare serves the website. The site is plain files: Cloudflare builds apps/site and serves
+// what the build wrote. There is no server code.
+{
+  "name": "makeroom",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/site/dist",
+    // /kitchen-planner goes to /kitchen-planner/, the address each page names as its own.
+    "html_handling": "auto-trailing-slash",
+    // An address with no page gets the site's own page-not-found page.
+    "not_found_handling": "404-page"
+  }
+}
