@@ -87,3 +87,5 @@ With the folder backend there is no MCP. Agents edit the `.makeroom` files inste
 Make Room is free software under the [GNU General Public License, version 3 or later](LICENSE). Copyright © 2026 Syed Fazle Rahman.
 
 You may use, change and share it. A changed version you share must stay under the same license.
+
+The license covers the code. The Make Room name and icon are covered by [TRADEMARKS.md](TRADEMARKS.md): a changed version needs its own name and icon.
