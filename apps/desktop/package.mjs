@@ -29,10 +29,10 @@ const notary = signer
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const base = pkg.build
-// Where releases go: "updates.feed" in package.json, the address of a web folder. With it set, the build
+// Where releases go: the GitHub repository named under "updates" in package.json. With it set, the build
 // also writes latest-mac.yml: the small file a running Make Room reads to learn there is a newer version.
-// Upload it to that folder with the .zip and its .blockmap. The .dmg is for the website's Download button.
-const feed = /^https?:\/\/\S+$/.test(pkg.updates?.feed ?? '') ? pkg.updates.feed.replace(/\/+$/, '') : null
+// Attach it to the GitHub release with the .zip, its .blockmap and the .dmg.
+const home = pkg.updates?.owner && pkg.updates?.repo ? pkg.updates : null
 // What changed in this version, shown on the update card: a few lines in release-notes.md, one per line.
 const notesFile = new URL('./release-notes.md', import.meta.url)
 const releaseNotes = existsSync(notesFile) ? readFileSync(notesFile, 'utf8').trim() : ''
@@ -61,7 +61,7 @@ await build({
   config: {
     ...base,
     mac,
-    publish: feed ? [{ provider: 'generic', url: feed }] : null,
+    publish: home ? [{ provider: 'github', owner: home.owner, repo: home.repo }] : null,
     ...(releaseNotes ? { releaseInfo: { releaseNotes } } : {}),
   },
 })

@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest'
-import { megabytes, newer, notesFrom, updateHome, whyFailed, whyUnreachable } from '../src/update-text'
+import {
+  megabytes,
+  newer,
+  notesFrom,
+  releasePage,
+  updateHome,
+  whyFailed,
+  whyUnreachable,
+} from '../src/update-text'
 
 test('release notes in HTML become a few plain lines', () => {
   const html =
@@ -42,22 +50,23 @@ test('a failed download says what happened', () => {
   expect(whyUnreachable('net::ERR_INTERNET_DISCONNECTED')).toBe('This Mac is offline')
 })
 
-test('updates are off until package.json names a release folder', () => {
+test('updates are off until package.json names a repository', () => {
   expect(updateHome(undefined)).toBeNull()
-  expect(updateHome({ feed: '', site: '' })).toBeNull()
-  expect(updateHome({ feed: 'not an address', site: 'https://example.com' })).toBeNull()
+  expect(updateHome({ owner: '', repo: '' })).toBeNull()
+  expect(updateHome({ owner: 'makeroom-design' })).toBeNull()
+  // A name is only a name: nothing that could turn into another address.
+  expect(updateHome({ owner: 'evil.example/x', repo: 'makeroom' })).toBeNull()
 })
 
-test('the links on the update card lead to the website', () => {
-  expect(updateHome({ feed: 'https://download.example.com/', site: 'https://example.com/' })).toEqual({
-    feed: 'https://download.example.com',
-    changes: 'https://example.com/whats-new/',
-    download: 'https://example.com/',
+test('the links on the update card lead to the releases', () => {
+  const home = updateHome({ owner: 'makeroom-design', repo: 'makeroom' })
+  expect(home).toEqual({
+    owner: 'makeroom-design',
+    repo: 'makeroom',
+    changes: 'https://github.com/makeroom-design/makeroom/releases',
+    download: 'https://github.com/makeroom-design/makeroom/releases/latest',
   })
-  // Without a website the card has no links, and updates still work.
-  expect(updateHome({ feed: 'https://download.example.com/mac', site: '' })).toEqual({
-    feed: 'https://download.example.com/mac',
-  })
+  expect(releasePage(home!, '0.2.0')).toBe('https://github.com/makeroom-design/makeroom/releases/tag/v0.2.0')
 })
 
 test('a version is newer by its numbers, not its letters', () => {

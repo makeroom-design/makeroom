@@ -1,6 +1,6 @@
-// Updates. Make Room looks in its release folder on the web for a newer version when it opens and every
-// six hours, and tells the window when there is one. It downloads and installs only when the person says so.
-// The folder's address and the website's are in package.json, under "updates".
+// Updates. Make Room looks at its releases on GitHub for a newer version when it opens and every six
+// hours, and tells the window when there is one. It downloads and installs only when the person says so.
+// Which repository holds the releases is in package.json, under "updates".
 // The first time a newer version opens, the window is told what changed in it.
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -10,6 +10,7 @@ import { autoUpdater, CancellationToken, type UpdateInfo } from 'electron-update
 import {
   newer,
   notesFrom,
+  releasePage,
   type UpdateHome,
   type UpdateState,
   updateHome,
@@ -34,7 +35,7 @@ interface Options {
   beforeRestart: () => Promise<void>
 }
 
-/** Where releases are published, from package.json. Empty until the release folder has an address. */
+/** Where releases are published, from package.json. */
 function home(): UpdateHome | null {
   try {
     return updateHome(JSON.parse(readFileSync(join(app.getAppPath(), 'package.json'), 'utf8')).updates)
@@ -77,7 +78,13 @@ export function startUpdates(o: Options): Updates {
   if (!last || (last !== current && !newer(current, last))) o.sawVersion(current)
   let state: UpdateState =
     last && newer(current, last)
-      ? { s: 'updated', current, from: last, notes: ownNotes(), page: where?.changes }
+      ? {
+          s: 'updated',
+          current,
+          from: last,
+          notes: ownNotes(),
+          page: where ? releasePage(where, current) : undefined,
+        }
       : { s: 'idle', current }
   /** The last version found, to go back to when a download is cancelled or fails. */
   let found: Extract<UpdateState, { s: 'available' }> | null = null
@@ -110,7 +117,7 @@ export function startUpdates(o: Options): Updates {
       autoUpdater.forceDevUpdateConfig = true
       autoUpdater.updateConfigPath = config
     } else if (where) {
-      autoUpdater.setFeedURL({ provider: 'generic', url: where.feed })
+      autoUpdater.setFeedURL({ provider: 'github', owner: where.owner, repo: where.repo })
     }
 
     autoUpdater.on('update-available', (info: UpdateInfo) => {
@@ -120,7 +127,7 @@ export function startUpdates(o: Options): Updates {
         version: info.version,
         bytes: info.files.find((f) => f.url.endsWith('.zip'))?.size ?? info.files[0]?.size,
         notes: notesFrom(info.releaseNotes),
-        page: where?.changes,
+        page: where ? releasePage(where, info.version) : undefined,
       }
       // A version the person chose to skip stays quiet, unless they are asking now.
       if (!asked && o.skipped() === info.version) return set({ s: 'idle', current })
@@ -175,7 +182,7 @@ export function startUpdates(o: Options): Updates {
     } catch (e) {
       if (mine.cancelled) return
       if (feed) console.error('update download:', e)
-      // The way out of a failed download is the website's own Download button.
+      // The way out of a failed download is the newest release's own page.
       set({
         s: 'failed',
         current,

@@ -382,7 +382,7 @@ function buildMenu(): void {
         { role: 'about' },
         // Greyed out in a copy that has no release address to look at.
         { label: 'Check for Updates…', enabled: !!updates?.check, click: () => updates?.check?.() },
-        // The website's list of every change. Hidden until the website has an address.
+        // The list of every release and what changed in it.
         {
           label: 'What’s New',
           visible: !!updates?.changes,

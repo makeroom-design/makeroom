@@ -19,28 +19,32 @@ export type UpdateState =
   /** This is the first time this version has opened, after an older one. */
   | { s: 'updated'; current: string; from: string; notes: string[]; page?: string }
 
-/** Where this copy looks for updates and where its links lead. */
+/** Where this copy looks for updates and where its links lead: the project's releases on GitHub. */
 export interface UpdateHome {
-  /** A web folder that holds latest-mac.yml and the release's .zip. */
-  feed: string
-  /** The page that lists every change. */
-  changes?: string
-  /** The page to get Make Room from by hand, when an update will not download. */
-  download?: string
+  owner: string
+  repo: string
+  /** The page that lists every release, with what changed in each. */
+  changes: string
+  /** The page to get the newest Make Room from by hand, when an update will not download. */
+  download: string
 }
 
 /**
- * Read the "updates" part of package.json: { feed, site }. `feed` is the web folder with the release
- * files, `site` is the website. Without a feed this copy has nowhere to look.
+ * Read the "updates" part of package.json: { owner, repo }, the GitHub repository whose releases hold
+ * each version. Without both this copy has nowhere to look.
  */
 export function updateHome(updates: unknown): UpdateHome | null {
-  const { feed, site } = (updates ?? {}) as { feed?: unknown; site?: unknown }
-  const web = (v: unknown) =>
-    typeof v === 'string' && /^https?:\/\/\S+$/.test(v) ? v.replace(/\/+$/, '') : null
-  const at = web(feed)
-  if (!at) return null
-  const home = web(site)
-  return home ? { feed: at, changes: `${home}/whats-new/`, download: `${home}/` } : { feed: at }
+  const { owner, repo } = (updates ?? {}) as { owner?: unknown; repo?: unknown }
+  const name = (v: unknown) => (typeof v === 'string' && /^[\w.-]+$/.test(v) ? v : null)
+  const [o, r] = [name(owner), name(repo)]
+  if (!o || !r) return null
+  const base = `https://github.com/${o}/${r}/releases`
+  return { owner: o, repo: r, changes: base, download: `${base}/latest` }
+}
+
+/** The page for one version, with everything that changed in it. */
+export function releasePage(home: UpdateHome, version: string): string {
+  return `${home.changes}/tag/v${version}`
 }
 
 /** True when version `a` comes after `b`: "0.10.0" is after "0.9.3". */

@@ -20,8 +20,8 @@
   "description": "A 3D design app that people and AI agents both draw in.",
   "author": "Make Room",
   "updates": {
-    "feed": "",
-    "site": ""
+    "owner": "makeroom-design",
+    "repo": "makeroom"
   },
   "build": {
     "appId": "design.makeroom.app",
