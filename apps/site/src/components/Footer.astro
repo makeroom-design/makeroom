@@ -1,5 +1,5 @@
 ---
-import { OWNER } from '../config'
+import { CONTACT, OWNER, REPO_URL } from '../config'
 import Logo from './Logo.astro'
 
 const LINKS = [
@@ -13,6 +13,8 @@ const LINKS = [
   { href: '/floor-plan-to-3d', label: 'Floor plan to 3D' },
   { href: '/guides/how-to-draw-a-floor-plan', label: 'How to draw a floor plan' },
   { href: '/whats-new', label: "What's new" },
+  { href: REPO_URL, label: 'GitHub' },
+  { href: `mailto:${CONTACT}`, label: 'Contact' },
 ]
 ---
 

@@ -56,8 +56,10 @@ function ownNotes(): string[] {
 export interface Updates {
   /** Look for a newer version right now (the menu item). Null when this copy has nowhere to look. */
   check: (() => void) | null
-  /** The page that lists every change, when the website's address is known. */
+  /** The page that lists every release and what changed in it. */
   changes?: string
+  /** The project's page, where the source code is. */
+  source?: string
 }
 
 /**
@@ -224,8 +226,8 @@ export function startUpdates(o: Options): Updates {
     if (fromEditor(e.senderFrame?.url) && typeof name === 'string') acts[name]?.()
   })
 
-  if (!looks) return { check: null, changes: where?.changes }
+  if (!looks) return { check: null, changes: where?.changes, source: where?.source }
   setTimeout(() => void check(false), Number(process.env.MAKEROOM_UPDATE_DELAY ?? 8000))
   setInterval(() => void check(false), SIX_HOURS)
-  return { check: () => void check(true), changes: where?.changes }
+  return { check: () => void check(true), changes: where?.changes, source: where?.source }
 }

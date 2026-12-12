@@ -54,7 +54,7 @@ export interface PageData {
 }
 
 const AGENTS = 'Claude Code, Cursor, Codex or another AI agent'
-const MAC = 'It is free, and runs on your own computer: Apple silicon, macOS 13 or later.'
+const MAC = 'It is free and open source, and runs on your own computer: Apple silicon, macOS 13 or later.'
 const TIGHT = "It tells you what's too tight"
 const FITS = "It tells you what doesn't fit"
 const ASK = 'Or just ask'

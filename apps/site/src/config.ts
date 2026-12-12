@@ -1,8 +1,13 @@
 /** The site's own address, with no slash at the end. Empty until a domain is chosen: pages then carry no canonical link. */
 export const SITE_URL = ''
 
-/** Where the Download buttons point. A placeholder until the build has a public home. */
-export const DOWNLOAD_URL = '#download'
+/** Where the source code is. */
+export const REPO_URL = 'https://github.com/makeroom-design/makeroom'
+
+/** Where the Download buttons point: the newest release, which has the .dmg. */
+export const DOWNLOAD_URL = `${REPO_URL}/releases/latest`
+
+export const CONTACT = 'hello@makeroom.design'
 
 export const OWNER = 'Syed Fazle Rahman'
 

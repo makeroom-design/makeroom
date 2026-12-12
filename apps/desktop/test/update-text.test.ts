@@ -64,6 +64,7 @@ test('the links on the update card lead to the releases', () => {
   expect(home).toEqual({
     owner: 'makeroom-design',
     repo: 'makeroom',
+    source: 'https://github.com/makeroom-design/makeroom',
     changes: 'https://github.com/makeroom-design/makeroom/releases',
     download: 'https://github.com/makeroom-design/makeroom/releases/latest',
   })

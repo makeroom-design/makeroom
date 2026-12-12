@@ -51,12 +51,19 @@ let updates: Updates | null = null
 app.setName('Make Room')
 // A separate profile lets a test copy run next to the person's own Make Room.
 if (process.env.MAKEROOM_PROFILE) app.setPath('userData', process.env.MAKEROOM_PROFILE)
-app.setAboutPanelOptions({
-  applicationName: 'Make Room',
-  applicationVersion: app.getVersion(),
-  version: '',
-  copyright: `Copyright © ${new Date().getFullYear()} Syed Fazle Rahman`,
-})
+/** The About window. It names where the source code is once that is known. */
+function setAbout(source?: string): void {
+  app.setAboutPanelOptions({
+    applicationName: 'Make Room',
+    applicationVersion: app.getVersion(),
+    version: '',
+    credits: `Free and open source, under the GNU General Public License, version 3 or later.${
+      source ? `\n${source.replace(/^https?:\/\//, '')}` : ''
+    }`,
+    copyright: `Copyright © ${new Date().getFullYear()} Syed Fazle Rahman`,
+  })
+}
+setAbout()
 
 // Where designs are kept. The person can change it from the File menu; the choice is remembered.
 const settingsFile = () => join(app.getPath('userData'), 'settings.json')
@@ -373,6 +380,11 @@ function buildTray(): void {
   )
 }
 
+/** Open a web page in the person's browser. */
+const open = (url: string | undefined) => {
+  if (url && /^https:\/\//.test(url)) void shell.openExternal(url)
+}
+
 function buildMenu(): void {
   const dev = !app.isPackaged
   const template: MenuItemConstructorOptions[] = [
@@ -458,6 +470,20 @@ function buildMenu(): void {
       ],
     },
     { role: 'windowMenu' },
+    {
+      role: 'help',
+      submenu: updates?.source
+        ? [
+            { label: 'Make Room on GitHub', click: () => open(updates?.source) },
+            { label: 'Report a Problem…', click: () => open(`${updates?.source}/issues/new/choose`) },
+            { type: 'separator' },
+            {
+              label: 'What Make Room Stores and Sends',
+              click: () => open(`${updates?.source}/blob/main/docs/PRIVACY.md`),
+            },
+          ]
+        : [],
+    },
   ]
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }
@@ -525,6 +551,7 @@ if (!app.requestSingleInstanceLock()) {
         await stopCore()
       },
     })
+    setAbout(updates.source)
     buildMenu()
     buildTray()
     started = true

@@ -23,6 +23,8 @@ export type UpdateState =
 export interface UpdateHome {
   owner: string
   repo: string
+  /** The project's page, where the source code is. */
+  source: string
   /** The page that lists every release, with what changed in each. */
   changes: string
   /** The page to get the newest Make Room from by hand, when an update will not download. */
@@ -38,8 +40,8 @@ export function updateHome(updates: unknown): UpdateHome | null {
   const name = (v: unknown) => (typeof v === 'string' && /^[\w.-]+$/.test(v) ? v : null)
   const [o, r] = [name(owner), name(repo)]
   if (!o || !r) return null
-  const base = `https://github.com/${o}/${r}/releases`
-  return { owner: o, repo: r, changes: base, download: `${base}/latest` }
+  const source = `https://github.com/${o}/${r}`
+  return { owner: o, repo: r, source, changes: `${source}/releases`, download: `${source}/releases/latest` }
 }
 
 /** The page for one version, with everything that changed in it. */

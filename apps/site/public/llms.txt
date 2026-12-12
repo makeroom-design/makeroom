@@ -4,7 +4,8 @@
 > The person draws by hand; the agent draws from plain-language requests; both work in the same design
 > file at the same time.
 
-- Price: free.
+- Price: free and open source, under the GPL 3.0 or later license.
+- Source code: https://github.com/makeroom-design/makeroom
 - Platform: macOS 13 or later, on Apple silicon. It runs on the person's own computer and keeps designs in a folder there.
 - Agents: any agent that supports MCP. Make Room sets up Claude Code, Cursor and Codex from its Home screen.
 - Views: Plan (measured 2D), 3D, and Walk (inside the design at eye height).
