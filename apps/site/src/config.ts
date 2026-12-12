@@ -1,5 +1,5 @@
-/** The site's own address, with no slash at the end. Empty until a domain is chosen: pages then carry no canonical link. */
-export const SITE_URL = ''
+/** The site's own address, with no slash at the end. */
+export const SITE_URL = 'https://makeroom.design'
 
 /** Where the source code is. */
 export const REPO_URL = 'https://github.com/makeroom-design/makeroom'

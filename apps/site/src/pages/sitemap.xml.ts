@@ -1,5 +1,5 @@
-// The list of pages for search engines. Addresses are complete once SITE_URL in src/config.ts is set;
-// until then robots.txt does not point here.
+// The list of pages for search engines. Each address ends in a slash, the same way each page names
+// its own address, so a search engine sees one address per page and not two.
 import type { APIRoute } from 'astro'
 import { SITE_URL } from '../config'
 import { PAGES } from '../data/pages'
@@ -14,7 +14,7 @@ export const PATHS = [
 
 export const GET: APIRoute = () => {
   const urls = PATHS.map(
-    (path) => `  <url><loc>${SITE_URL}${path === '/' && SITE_URL ? '/' : path}</loc></url>`,
+    (path) => `  <url><loc>${SITE_URL}${path.endsWith('/') ? path : `${path}/`}</loc></url>`,
   )
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
