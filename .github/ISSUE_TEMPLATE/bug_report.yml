@@ -1,0 +1,59 @@
+name: Report a bug
+description: Something in Make Room does not work the way it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "I dragged the sofa against the wall. I expected it to stop at the wall. It went through."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      description: The shortest steps that show the problem, starting from a template if you can.
+      placeholder: |
+        1. New design from the Kitchen template.
+        2. Switch to Plan.
+        3. Drag the fridge to the left wall.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Make Room version
+      description: From the menu Make Room, About Make Room.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: "macOS 15.2, MacBook Air M2"
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was it drawn
+      options:
+        - By hand
+        - By an agent
+        - Both
+        - Does not apply
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent, if one was involved
+      placeholder: "Claude Code, Cursor, Codex or another"
+  - type: textarea
+    id: files
+    attributes:
+      label: A design file or a picture
+      description: Drag in the `.makeroom` file that shows the problem, or a screenshot. Leave out anything you do not want to be public.

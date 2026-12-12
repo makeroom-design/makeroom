@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/makeroom-design/makeroom/security/advisories/new
+    about: Please report security problems in private, not as an issue.
+  - name: Something private
+    url: mailto:hello@makeroom.design
+    about: Write to the maintainer.

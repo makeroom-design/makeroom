@@ -14,7 +14,8 @@
   <a href="#what-it-does">What it does</a> ·
   <a href="#connect-an-agent">Connect an agent</a> ·
   <a href="#private-by-default">Privacy</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="mailto:hello@makeroom.design">Contact</a>
 </p>
 
 <p align="center">
@@ -84,6 +85,8 @@ You do not need an agent. Everything can be drawn by hand.
 - **One request leaves your Mac:** the update check. When the app opens, and every six hours while it runs, it asks this repository's releases on GitHub whether a newer version exists. The request carries nothing about you or your designs.
 - **What you ask your agent goes to your agent**, under its own terms. It does not pass through Make Room.
 
+The full list of what is stored and sent is in [docs/PRIVACY.md](docs/PRIVACY.md).
+
 ## Build it yourself
 
 You need Node 24 and pnpm.
@@ -98,7 +101,15 @@ pnpm desktop
 
 `pnpm check` runs lint, types and tests. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) explains how the code is laid out.
 
+To send a fix or a feature, read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 Official builds come only from this repository's releases. A changed version you share needs its own name and icon: see [TRADEMARKS.md](TRADEMARKS.md).
+
+## Help
+
+- Something is not working, or you have an idea: [SUPPORT.md](SUPPORT.md).
+- A security problem: [SECURITY.md](SECURITY.md).
+- Anything private: [hello@makeroom.design](mailto:hello@makeroom.design).
 
 ## License
 
