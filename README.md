@@ -81,3 +81,9 @@ With the folder backend there is no MCP. Agents edit the `.makeroom` files inste
 `bench/draw-2bhk.mjs` acts as an agent: it draws the 2 bedroom flat over MCP, checks it and takes screenshots.
 
 ![A 2 bedroom flat in 3D](docs/showcase/2bhk-3d.png)
+
+## License
+
+Make Room is free software under the [GNU General Public License, version 3 or later](LICENSE). Copyright © 2026 Syed Fazle Rahman.
+
+You may use, change and share it. A changed version you share must stay under the same license.
