@@ -1,86 +1,104 @@
-# Make Room
+<p align="center">
+  <img src="apps/desktop/build/icon.png" width="96" alt="Make Room icon">
+</p>
 
-A local 3D design app that people and AI agents both draw in. Homes first, anything else too.
+<h1 align="center">Make Room</h1>
 
-```bash
-pnpm install
-pnpm dev      # the local core and the editor with hot reload, at localhost:5173
-pnpm start    # build the editor and run Make Room from the core, at localhost:4646
-pnpm desktop  # build and open Make Room as a desktop app (Electron)
-pnpm package  # build Make Room.app and .dmg files into apps/desktop/release
-pnpm check    # lint, typecheck, tests
-```
+<p align="center">
+  Design any space with your agent.<br>
+  A free, open-source 3D design app for Mac that you and your AI agent draw in together.
+</p>
 
-Make Room is becoming a desktop app. It has three parts:
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#connect-an-agent">Connect an agent</a> ·
+  <a href="#private-by-default">Privacy</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-- **Core** (`packages/server`): a process on your computer that owns the design files, undo and checks, and serves agents over MCP at `http://localhost:4646/mcp`.
-- **Editor** (`apps/web`): the window. It talks to the core through one small interface, `apps/web/src/backend.ts`.
-- **Shell** (`apps/desktop`): an Electron app. It runs the core in its own process, restarts it if it crashes, and shows the editor in a window. Designs go in `~/Documents/Make Room`.
+<p align="center">
+  <a href="https://github.com/makeroom-design/makeroom/releases"><img src="https://img.shields.io/github/v/release/makeroom-design/makeroom?label=release&color=2f7f73" alt="Latest release"></a>
+  <a href="https://github.com/makeroom-design/makeroom/releases"><img src="https://img.shields.io/github/downloads/makeroom-design/makeroom/total?color=2f7f73" alt="Downloads"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/macOS-13%2B%20Apple%20silicon-black" alt="macOS 13 or later, Apple silicon"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL 3.0 or later"></a>
+</p>
 
-The editor has a second backend that needs no core: it saves to a folder you pick in Chrome or Edge (`apps/web/src/local`). Open the editor with `?backend=folder` to use it while a core is running.
+<p align="center">
+  <img src="docs/landing/2bhk-3d.png" width="860" alt="Make Room showing a 2 bedroom flat in 3D, with its rooms and parts listed on the left">
+</p>
 
-By hand: select, drag to move (snaps flush to walls; Shift for free), R to turn, draw walls in Plan (W, click, type a length, Enter), click a wall to add a door (D) or window (N), measure (M), add parts from the Parts tab by click or drag, edit anything in the right panel, ⌘Z and ⇧⌘Z.
+Draw a floor plan by hand, or ask Claude Code, Cursor or Codex to draw it. You both work on the same design at the same time. Every wall, door and piece of furniture has a real size, so you can check that things fit and then walk through the rooms.
 
-Layout:
+## What it does
 
-- `packages/engine` parts, units, `.makeroom` markup, geometry and checks
-- `packages/packs` built-in parts and materials (homes pack)
-- `packages/server` the core: files, live sync, MCP tools
-- `apps/web` the editor: Home, 3D and Plan views, and the two backends
+- **Draw at real sizes.** Walls, doors, windows and furniture, in feet or metric. Type a length and the wall is that long.
+- **See it three ways.** Plan from above, 3D, and Walk, which puts you inside at eye height.
+- **Draw with your agent.** Connect Claude Code, Cursor or Codex with one click. Ask in plain words and watch the design change. You can undo everything the agent did in one step.
+- **Find what does not fit.** Make Room flags parts that overlap, a door that cannot open, anything pushed through a wall, and walkways under 3 ft.
+- **Start from a template.** 15 of them: homes, single rooms, places of work, and things built from shapes, such as a fitted wardrobe or a deck.
+- **Trace a floor plan.** Import a picture of a plan, mark one distance you know, and trace the walls to scale.
+- **Share it.** Export a 3D viewer in one file that opens in any browser, a picture, a one-page plan as a PDF, a parts list, or a 3D model for other apps.
+
+<p align="center">
+  <img src="docs/landing/2bhk-plan.png" width="430" alt="The same flat as a floor plan, with room names and sizes">
+  <img src="docs/landing/2bhk-walk.png" width="430" alt="The flat's living room seen from inside, at eye height">
+</p>
+
+## Install
+
+1. Download the `.dmg` from the [latest release](https://github.com/makeroom-design/makeroom/releases/latest).
+2. Open it and drag Make Room to Applications.
+
+Make Room is free. It needs macOS 13 or later on Apple silicon (M1 or newer).
+
+Releases are signed with an Apple Developer ID and notarized by Apple, so macOS opens them without a warning. The app tells you when a newer version is out and what changed in it. Nothing downloads until you say so.
 
 ## Connect an agent
 
-Agents draw directly in Make Room over MCP while it's open. Home shows the setup for each agent.
+Open Make Room. On Home, open **Connect an agent** and press **Connect** next to Claude Code, Cursor or Codex. Then ask in your agent, with Make Room open:
 
-### Codex
-
-In Make Room, open **Home → Connect an agent** and click **Connect** next to **Codex**. This uses the Codex CLI to register Make Room.
-
-If you use the desktop app without the CLI, open **Settings → MCP servers → Add server**. Name it `make-room`, choose **Streamable HTTP**, and enter `http://localhost:4646/mcp`. Save and select **Restart**.
-
-You can also register Make Room from a terminal where `codex` is available.
-
-```bash
-codex mcp add make-room --url http://localhost:4646/mcp
+```text
+Draw a 1 bedroom flat of about 600 sq ft in Make Room.
 ```
 
-Keep Make Room open, restart your Codex client, and use `/mcp` to check that `make-room` is connected.
-
-### Claude Code
+To connect from a terminal:
 
 ```bash
 claude mcp add --transport http make-room http://localhost:4646/mcp
 ```
 
-Tools: `list_files`, `create_file`, `open_file`, `list_types`, `define_type`, `create`, `update`, `delete`, `find`, `measure`, `check`, `screenshot`, `import_plan`, `export`, `undo`. The editor follows the agent to the design it opens, shows its name while it draws, and can undo its whole run.
+```bash
+codex mcp add make-room --url http://localhost:4646/mcp
+```
 
-With the folder backend there is no MCP. Agents edit the `.makeroom` files instead; Make Room writes `MAKEROOM.md` (a guide to the format) and `checks/` (problems and pictures) into the folder for them.
+Any other agent that supports MCP can use the same address: `http://localhost:4646/mcp`.
 
-## Tracing and sharing
+You do not need an agent. Everything can be drawn by hand.
 
-- **Import a plan** on Home takes a picture (a brochure plan), a `.makeroom` file, or a Make Room web viewer file. A picture opens ready to scale: click two points you know the distance between and type it. Then trace with the Wall tool.
-- **Export** saves to `exports/` in your folder: a one-file web viewer (3D, room names, top view, works offline and on phones, and carries the design so it can be imported again), a PNG, a one-page plan PDF, a parts list CSV, a GLB for other 3D apps, or a template on Home.
-- A newly picked, empty folder gets two samples: a 2BHK and a bookshelf made from a recipe part.
+## Private by default
 
-## Speed
+- **Your designs are files on your Mac**, in `~/Documents/Make Room` or a folder you choose. Each design is one `.makeroom` file.
+- **No account, no analytics, no tracking.**
+- **The part agents talk to listens on this Mac only.** Other computers on your network cannot reach it.
+- **One request leaves your Mac:** the update check. When the app opens, and every six hours while it runs, it asks this repository's releases on GitHub whether a newer version exists. The request carries nothing about you or your designs.
+- **What you ask your agent goes to your agent**, under its own terms. It does not pass through Make Room.
 
-`pnpm exec tsx bench/speed.ts` checks these targets on the 3 bedroom flat template. Make Room must be running with that design open.
+## Build it yourself
 
-| Check                                       | Target |
-| ------------------------------------------- | ------ |
-| Rebuild the scene after a change            | 50 ms  |
-| Run every check                             | 30 ms  |
-| Edit round trip through the server          | 30 ms  |
-| Edit shows, end to end (engine + server)    | 100 ms |
-| Edit to painted frame in Chrome (dev build) | 100 ms |
-| Open the design to its first 3D frame       | 1 s    |
-| Agent screenshot, 1200 × 800                | 1 s    |
+You need Node 24 and pnpm.
 
-## Showcase
+```bash
+pnpm install
+```
 
-`bench/draw-2bhk.mjs` acts as an agent: it draws the 2 bedroom flat over MCP, checks it and takes screenshots.
+```bash
+pnpm desktop
+```
 
-![A 2 bedroom flat in 3D](docs/showcase/2bhk-3d.png)
+`pnpm check` runs lint, types and tests. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) explains how the code is laid out.
+
+Official builds come only from this repository's releases. A changed version you share needs its own name and icon: see [TRADEMARKS.md](TRADEMARKS.md).
 
 ## License
 
