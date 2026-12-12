@@ -69,7 +69,8 @@ function plain(html: string): string {
 
 /**
  * The first few lines of a release's notes, as plain text. They may arrive as HTML, plain lines or
- * Markdown. List items win; without a list, each line is one note.
+ * Markdown. List items win, so a summary paragraph above them is left out; without a list, each line
+ * is one note.
  */
 export function notesFrom(raw: unknown, most = 3): string[] {
   const text = Array.isArray(raw)
@@ -78,14 +79,16 @@ export function notesFrom(raw: unknown, most = 3): string[] {
       ? raw
       : ''
   const items = [...text.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => plain(m[1]))
+  const rows = text
+    .replace(/<\/(p|h\d|div)>|<br\s*\/?>/gi, '\n')
+    .split('\n')
+    // A heading says what kind of notes follow; it isn't one itself.
+    .filter((l) => !/^\s*(#|<h\d)/i.test(l))
+  // In Markdown a list is lines that start with a dash or a star.
+  const bullets = rows.filter((l) => /^\s*[-*•]\s+/.test(l))
   const lines = items.length
     ? items
-    : text
-        .replace(/<\/(p|h\d|div)>|<br\s*\/?>/gi, '\n')
-        .split('\n')
-        // A heading says what kind of notes follow; it isn't one itself.
-        .filter((l) => !/^\s*(#|<h\d)/i.test(l))
-        .map((l) => plain(l).replace(/^[-*•]\s+/, ''))
+    : (bullets.length ? bullets : rows).map((l) => plain(l).replace(/^[-*•]\s+/, ''))
   return lines
     .filter((l) => l.length > 1)
     .slice(0, most)

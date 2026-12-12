@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets'
+import changelog from '../../../../CHANGELOG.md?raw'
+import { parseChangelog } from '../../../../scripts/changelog'
 import walk from '../assets/app/studio-walk-canvas.png'
 import Footer from '../components/Footer.astro'
 import Nav from '../components/Nav.astro'
@@ -8,28 +10,15 @@ import Base from '../layouts/Base.astro'
 const title = "What's new in Make Room"
 const description = 'Every change to Make Room, newest first.'
 
-// Written from the app's own change history. Add a new entry at the top with each release.
-const ENTRIES = [
-  {
-    date: '2026-12-03',
-    shown: '3 Dec 2026',
-    title: '15 templates, and a Walk view that looks like a real room',
-    picture: true,
-    text: [
-      'Templates now come in four kinds: homes, single rooms, places of work, and things built from shapes. New ones include a café, a shop, a small office, a fitted wardrobe and a deck with a pergola.',
-      'Walk has light with depth, real surfaces and trim. In 3D you now get around like a map: slide, zoom to the pointer, and double-click a room. Undo works wherever the focus is.',
-    ],
-  },
-  {
-    date: '2026-11-28',
-    shown: '28 Nov 2026',
-    title: 'Walk: stand inside your design',
-    text: [
-      'A new view puts you inside the design at eye height. Sun comes through the windows and lamps glow warm. Agents can look around in Walk too, and so can anyone who opens an exported viewer.',
-      'An agent at work now shows as a row of three marks on the canvas. A Furniture switch hides the furniture so you can see the rooms on their own.',
-    ],
-  },
-]
+// Read from CHANGELOG.md at the top of the repository: the same file the app and each release read.
+const RELEASES = parseChangelog(changelog).filter((r) => r.summary || r.groups.length)
+const shown = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 ---
 
 <Base
@@ -48,14 +37,18 @@ const ENTRIES = [
 
   <main class="entries">
     {
-      ENTRIES.map((e) => (
+      RELEASES.map((r, i) => (
         <article>
-          <time class="mono" datetime={e.date}>
-            {e.shown}
-          </time>
+          {r.date ? (
+            <time class="mono" datetime={r.date}>
+              {shown(r.date)}
+            </time>
+          ) : (
+            <span class="when mono">Not released yet</span>
+          )}
           <div>
-            <h2>{e.title}</h2>
-            {e.picture && (
+            <h2>{r.version ? `Make Room ${r.version}` : 'The next version'}</h2>
+            {i === 0 && (
               <div class="frame">
                 <Image
                   src={walk}
@@ -66,8 +59,16 @@ const ENTRIES = [
                 />
               </div>
             )}
-            {e.text.map((t) => (
-              <p>{t}</p>
+            {r.summary && <p>{r.summary}</p>}
+            {r.groups.map((g) => (
+              <section>
+                <h3 class="label">{g.title}</h3>
+                <ul>
+                  {g.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
             ))}
           </div>
         </article>
@@ -119,7 +120,8 @@ const ENTRIES = [
   article:last-child {
     padding-bottom: 0;
   }
-  time {
+  time,
+  .when {
     width: 132px;
     flex-shrink: 0;
     padding-top: 6px;
@@ -143,10 +145,27 @@ const ENTRIES = [
     aspect-ratio: 2 / 1;
     background: #d9d8d5;
   }
-  article p {
+  article p,
+  article li {
     font-size: 17px;
     line-height: 28px;
     color: var(--ink-soft);
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  li::marker {
+    color: var(--muted);
   }
   @media (max-width: 900px) {
     .intro {
@@ -159,7 +178,8 @@ const ENTRIES = [
       flex-direction: column;
       gap: 12px;
     }
-    time {
+    time,
+    .when {
       width: auto;
       padding-top: 0;
     }

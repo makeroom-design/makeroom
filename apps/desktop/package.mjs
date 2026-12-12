@@ -45,8 +45,8 @@ const base = pkg.build
 // also writes latest-mac.yml: the small file a running Make Room reads to learn there is a newer version.
 // Attach it to the GitHub release with the .zip, its .blockmap and the .dmg.
 const home = pkg.updates?.owner && pkg.updates?.repo ? pkg.updates : null
-// What changed in this version, shown on the update card: a few lines in release-notes.md, one per line.
-const notesFile = new URL('./release-notes.md', import.meta.url)
+// What changed in this version, shown on the update card. build.mjs wrote it from CHANGELOG.md.
+const notesFile = new URL('./dist/release-notes.md', import.meta.url)
 const releaseNotes = existsSync(notesFile) ? readFileSync(notesFile, 'utf8').trim() : ''
 const mac = signer
   ? {

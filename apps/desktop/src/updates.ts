@@ -44,10 +44,10 @@ function home(): UpdateHome | null {
   }
 }
 
-/** What changed in this version: the first lines of release-notes.md, which ships inside the app. */
+/** What changed in this version: the first lines of its CHANGELOG.md entry, which ships inside the app. */
 function ownNotes(): string[] {
   try {
-    return notesFrom(readFileSync(join(app.getAppPath(), 'release-notes.md'), 'utf8'), 5)
+    return notesFrom(readFileSync(join(app.getAppPath(), 'dist/release-notes.md'), 'utf8'), 5)
   } catch {
     return []
   }

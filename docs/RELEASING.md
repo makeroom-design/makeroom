@@ -7,7 +7,7 @@ Only the maintainer can release. The workflow is in `.github/workflows/release.y
 ## Make a release
 
 1. Set the new version in `apps/desktop/package.json`.
-2. Write what changed in `apps/desktop/release-notes.md`, one change per line. These lines are the release's notes, the app's "Update available" card and its "What's new" notice.
+2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [0.2.0] - 2026-12-31` with the real version and today's date, and add a new empty `## [Unreleased]` above it.
 3. Commit both to `main` and push.
 4. Tag that commit and push the tag:
 
@@ -19,7 +19,18 @@ Only the maintainer can release. The workflow is in `.github/workflows/release.y
    git push origin v0.2.0
    ```
 
-The tag must have the form `v1.2.3`, point at a commit on `main`, and match the version in `apps/desktop/package.json`. Otherwise the workflow stops before anything is built.
+The tag must have the form `v1.2.3`, point at a commit on `main`, and match the version in `apps/desktop/package.json`. `CHANGELOG.md` must have a dated entry for that version. Otherwise the workflow stops before anything is built.
+
+## One changelog, four places
+
+Write each change once, in `CHANGELOG.md`, under `## [Unreleased]` as you make it. That entry becomes:
+
+- the notes on the GitHub release,
+- the "What's new" lines on the app's "Update available" card,
+- the notice the app shows the first time the new version opens,
+- the What's new page on the website.
+
+The app shows the first few lines of the lists, so put the changes people will notice first.
 
 When it finishes, the release has the `.dmg` people download, the `.zip` and `latest-mac.yml` the app updates from, and `SHA256SUMS`.
 

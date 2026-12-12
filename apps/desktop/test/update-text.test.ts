@@ -21,11 +21,12 @@ test('release notes in HTML become a few plain lines', () => {
 })
 
 test('plain and Markdown notes work too, and headings are left out', () => {
+  // A list wins over the sentences around it, as it does in HTML.
   expect(notesFrom('## Changes\n- Faster walk\n* Fewer bugs\n\nThanks')).toEqual([
     'Faster walk',
     'Fewer bugs',
-    'Thanks',
   ])
+  expect(notesFrom('Faster walk\nFewer bugs')).toEqual(['Faster walk', 'Fewer bugs'])
   expect(notesFrom('<p>One fix.</p><p>Another fix.</p>')).toEqual(['One fix.', 'Another fix.'])
   expect(notesFrom(null)).toEqual([])
   expect(notesFrom([{ version: '0.2.0', note: '<li>From a list of releases</li>' }])).toEqual([

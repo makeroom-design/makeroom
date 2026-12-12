@@ -29,6 +29,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
       - name: Check the tag
         run: |
           set -euo pipefail
@@ -46,14 +50,8 @@ jobs:
             echo "The tag says $VERSION and apps/desktop/package.json says $APP_VERSION." >&2
             exit 1
           fi
-          if [[ ! -s apps/desktop/release-notes.md ]]; then
-            echo "apps/desktop/release-notes.md is missing or empty. Write what changed, one line each." >&2
-            exit 1
-          fi
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
+          # Stops here, saying what to write, when CHANGELOG.md has no dated entry for this version.
+          node scripts/release-notes.mjs "$VERSION" > /dev/null
 
       - name: Install
         run: |
@@ -115,7 +113,7 @@ jobs:
           mkdir release-files
           cp apps/desktop/release/*.dmg apps/desktop/release/*.zip apps/desktop/release/*.blockmap \
              apps/desktop/release/latest-mac.yml release-files/
-          cp apps/desktop/release-notes.md release-files/release-notes.md
+          node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-files/release-notes.md
           cd release-files
           shasum -a 256 ./*.dmg ./*.zip ./*.blockmap ./latest-mac.yml ./release-notes.md > SHA256SUMS
 
