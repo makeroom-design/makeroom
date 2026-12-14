@@ -36,7 +36,7 @@ Draw a floor plan by hand, or ask Claude Code, Cursor or Codex to draw it. You b
 - **Draw at real sizes.** Walls, doors, windows and furniture, in feet or metric. Type a length and the wall is that long.
 - **See it three ways.** Plan from above, 3D, and Walk, which puts you inside at eye height.
 - **Draw with your agent.** If Claude Code, Cursor or Codex is on your Mac, connect it with one click. Ask in that agent, in plain words, and watch the design change. You can undo an agent's latest run in one click, until you make an edit of your own.
-- **Find what does not fit.** Make Room flags parts that overlap, a door whose swing is blocked, a part that goes into a wall, and a gap under 3 ft between two large pieces in the same room.
+- **Find what does not fit.** Make Room flags parts that overlap, a door whose swing is blocked, a part that goes into a wall, and a tight walkway, 18 in to 3 ft, between two large pieces in the same room.
 - **Start from a template.** 15 of them: homes, single rooms, places of work, and things built from shapes, such as a fitted wardrobe or a deck.
 - **Trace a floor plan.** Import a picture of a plan, mark one distance you know, and trace the walls to scale.
 - **Share it.** Export a 3D viewer as one HTML file that opens in a current browser, a picture, a one-page plan as a PDF, a parts list, or a GLB model for other 3D apps.
@@ -60,17 +60,19 @@ Releases are signed with an Apple Developer ID and notarized by Apple. The app c
 
 You do not need an agent. Everything can be drawn by hand.
 
-Claude Code, Cursor and Codex are separate apps, with their own accounts and prices. Install one first. Make Room has no chat of its own: you ask in your agent.
+Claude Code, Cursor and Codex are separate apps, with their own accounts and prices. Make Room has no chat of its own: you ask in your agent.
 
-1. Open Make Room. On Home, open **Connect an agent** and press **Connect** next to your agent. Only agents found on your Mac can be connected.
-2. Restart your agent, or start a new chat in it.
+Install one first, from its maker. Claude Code is not the Claude chat app: it is a separate tool that adds a `claude` command, and that command is what Make Room looks for. Codex is found by its `codex` command, and Cursor by its app in Applications.
+
+1. Open Make Room. On Home, open **Connect an agent** and press **Connect** next to your agent. An agent Make Room cannot find shows as not installed and has no Connect button.
+2. Quit your agent and open it again. It loads Make Room only when it starts, so a chat that is already open will not see it.
 3. Ask there, with Make Room running:
 
 ```text
 Draw a 1 bedroom flat of about 600 sq ft in Make Room.
 ```
 
-To connect from a terminal, these are the commands the Connect button runs:
+To connect Claude Code or Codex from a terminal, these add the same entry the Connect button does:
 
 ```bash
 claude mcp add --transport http --scope user make-room http://localhost:4646/mcp
@@ -80,6 +82,8 @@ claude mcp add --transport http --scope user make-room http://localhost:4646/mcp
 codex mcp add make-room --url http://localhost:4646/mcp
 ```
 
+Cursor has no command. The Connect button writes Make Room into `~/.cursor/mcp.json`, and Cursor may ask you to approve the new server in its own settings.
+
 Any other agent that supports MCP over Streamable HTTP can use the same address: `http://localhost:4646/mcp`.
 
 Make Room stays in the menu bar after you close its window, and a connected agent can still draw. To stop it, choose **Quit Make Room** from the menu bar icon.
@@ -88,9 +92,9 @@ Make Room stays in the menu bar after you close its window, and a connected agen
 
 - **Your designs are files on your Mac**, in `~/Documents/Make Room` or a folder you choose. Each design is one `.makeroom` file.
 - **No account and no analytics.**
-- **The part agents talk to listens on this Mac only.** Other computers cannot reach it. Any program on this Mac can, with no password, while Make Room is running.
-- **Make Room checks GitHub for updates** when it opens, every six hours while it runs, and when you ask. GitHub sees your IP address and a random ID saved on your Mac, which stays the same between checks. Nothing from your designs is sent.
-- **Your agent sends things to its own service:** what you ask it, and what it reads from your designs to answer. That is under your agent's terms. Make Room does not send it.
+- **The part agents talk to listens on this Mac only.** Other computers cannot reach it. Any program on this Mac can, with no password, while Make Room is running. A web page from another site cannot.
+- **The downloaded app checks GitHub for updates** when it opens, every six hours while it runs, and when you ask. GitHub sees your IP address and a random ID saved on your Mac, which stays the same between checks. Nothing from your designs is sent.
+- **Your agent may send things to its own service:** what you ask it, and what it reads from your designs to answer. Whether it does depends on the agent, and is under its terms. Make Room does not send it.
 
 The full list of what is stored and sent is in [docs/PRIVACY.md](docs/PRIVACY.md).
 

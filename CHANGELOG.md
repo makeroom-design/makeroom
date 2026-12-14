@@ -15,7 +15,7 @@ The first version of Make Room: a free 3D design app for Mac. Draw by hand, or w
 - Draw by hand, or with Claude Code, Cursor or Codex, in the same design.
 - See it as a plan, in 3D, and from inside at eye height.
 - Real sizes, in feet or metric. Start from one of 15 templates.
-- Flags overlaps, a blocked door swing, a part in a wall, and a gap under 3 ft between two large pieces.
+- Flags overlaps, a blocked door swing, a part in a wall, and a tight walkway between large pieces.
 - Trace a picture of a floor plan to scale.
 - Export a 3D viewer in one HTML file, a picture, a plan as a PDF, a parts list, or a GLB model.
 - See what changed when an update is ready. A new version downloads only when you say so.
