@@ -1,41 +1,68 @@
 # Privacy
 
-Make Room works on your Mac. It has no account, no analytics and no tracking. This page lists everything that is stored and every request that leaves your Mac.
+Make Room needs no account and has no analytics. Your designs stay on your Mac unless you or your agent send them somewhere. This page covers what the Mac app stores and what it sends.
 
 ## What is stored, and where
 
-| What | Where |
+In your designs folder, which is `~/Documents/Make Room` unless you choose another:
+
+| What | Where in that folder |
 | --- | --- |
-| Your designs, one `.makeroom` file each | `~/Documents/Make Room`, or the folder you choose |
-| Floor plan pictures you import, and what you export | The `assets` and `exports` folders inside that folder |
-| Settings: your designs folder, a version you chose to skip, the last version you ran | `~/Library/Application Support/Make Room/settings.json` |
+| Your designs, one `.makeroom` file each | The folder itself |
+| Pictures you import, such as a floor plan to trace | `assets` |
+| What you export | `exports` |
+| A small picture of each design, shown on Home | `.thumbs` |
+| Designs you deleted | `.trash` |
+| Templates you saved | `.templates` |
+| A marker that the sample designs were added once | `.seeded` |
 
-Nothing is uploaded. To move to another Mac, copy the designs folder.
+In `~/Library/Application Support/Make Room`:
 
-## What leaves your Mac
+| What | Where in that folder |
+| --- | --- |
+| Your designs folder, a version you chose to skip, the last version you ran, and whether you declined moving the app to Applications | `settings.json` |
+| A random ID used by the update check, described below | `.updaterId` |
+| View choices, such as the last view you used and whether room names show, and that the welcome has been shown | The app's own browser storage |
 
-One request: **the update check.**
+A downloaded update waits in `~/Library/Caches` until it is installed.
 
-- **When.** A few seconds after the app opens, every six hours while it runs, and when you choose Check for Updates.
-- **Where.** This project's releases on GitHub.
-- **What it carries.** The address of the release list and a standard line naming the app and its version. No account, no identifier, nothing about you or your designs.
-- **What follows.** If a newer version exists, the app shows a note. Nothing downloads until you press Download and install. The download comes from GitHub.
+If your designs folder is inside a folder that syncs, such as iCloud Drive or Dropbox, that service copies your designs. Make Room has no part in that.
 
-GitHub sees your IP address, as any website does, under [its own privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+To move to another Mac, copy the whole designs folder.
 
-There is no other request. The app loads no fonts, pictures or scripts from the internet.
+## What Make Room sends
+
+Make Room sends one kind of request by itself: **the update check.**
+
+- **When.** About eight seconds after the app opens, every six hours while it is running, and when you choose Check for Updates.
+- **Where.** This project's releases on GitHub. Each check asks for the list of releases and for the small file that describes the newest one.
+- **What it carries.** A random ID that was made on the first check and is saved on your Mac, sent as `x-user-staging-id`, and the fixed name `electron-builder`. No account, and nothing from your designs.
+- **What GitHub learns.** Your IP address, as any website does, and that ID. Because the ID stays the same, GitHub can tell that later checks come from the same copy of Make Room. Make Room's maker does not receive it. GitHub's handling is under [its own privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+- **What follows.** If a newer version exists, the app shows a note with what changed. The new version is downloaded from GitHub only after you press Download and install.
+
+The ID comes from the update library Make Room uses. Make Room does not use it for anything.
+
+Closing the window does not stop the checks, because Make Room keeps running in the menu bar. To stop them, choose Quit Make Room from the menu bar icon.
+
+The app loads no fonts, pictures or scripts from the internet. Links such as See all changes open in your own browser.
 
 ## Your agent
 
-When you connect Claude Code, Cursor, Codex or another agent, it talks to Make Room on your Mac, at `localhost:4646`. That address cannot be reached from other computers.
+Agents are separate apps. When you connect Claude Code, Cursor, Codex or another agent, it talks to Make Room on your Mac at `http://localhost:4646/mcp`.
 
-- **What your agent can do.** Read and change the designs in your designs folder, take pictures of them, and export them. It can also bring a picture of a floor plan into a design from anywhere on your Mac, when you or it names the file. Only pictures are read this way, and the copy goes into your designs folder.
-- **What goes to your agent's maker.** What you type to your agent, and what your agent reads from Make Room to answer you, go to that agent's service under its own terms. Make Room does not send anything there itself and never sees your agent's account.
-- **Connecting.** Pressing Connect adds Make Room's address to that agent's settings on your Mac. Nothing else in those settings is changed.
+- **Who can reach that address.** Other computers cannot. Any program running on this Mac can, with no password, for as long as Make Room is running. Web pages from other sites are turned away.
+- **What an agent can do.** Read, create, change and export the designs in your designs folder, and take pictures of them. That covers every design in the folder, not only the one on your screen.
+- **Pictures from elsewhere on your Mac.** An agent can ask Make Room to bring a PNG, JPEG, WebP or GIF into a design from any path, when you or the agent names the file. Make Room reads the file it is pointed at, keeps it only if it is one of those picture types, and puts the copy in `assets`.
+- **What goes to your agent's maker.** What you type to your agent, and what the agent reads from Make Room to answer you, including your designs and pictures of them, go to that agent's service under its own terms. Your agent sends them. Make Room does not, and it does not read your agent's account.
+- **Connecting.** Pressing Connect adds or replaces an entry named `make-room` in that agent's settings on your Mac, and removes an older entry named `shape` if there is one. For Claude Code and Codex, Make Room runs their own commands to do this. For Cursor, it rewrites `~/.cursor/mcp.json` and keeps your other entries. If a command reports an error, Make Room shows that text.
+
+Closing the window leaves Make Room in the menu bar, and a connected agent can still read and change designs. Quit Make Room to stop that.
 
 ## Sharing a design
 
-A design leaves your Mac only when you send a file yourself. An exported viewer is one file that carries the design inside it, so anyone you send it to gets the whole design.
+A design leaves your Mac when you send a file to someone, or when your agent reads it to answer you.
+
+An exported viewer is one HTML file with the design inside it: the 3D model and the design itself, which Make Room can open again. Anyone you send it to gets all of that. Pictures you imported are not inside it.
 
 ## The website
 

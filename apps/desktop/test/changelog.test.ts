@@ -75,3 +75,13 @@ test('CHANGELOG.md itself can be read and has something to say', () => {
   }
   expect(all[0].summary.length + all[0].groups.length).toBeGreaterThan(0)
 })
+
+test('the lines the app shows from CHANGELOG.md are not cut off', () => {
+  const all = parseChangelog(readFileSync(new URL('../../../CHANGELOG.md', import.meta.url), 'utf8'))
+  for (const r of all) {
+    // The update card shows the first three and the notice after an update the first five.
+    for (const line of changeLines(r).slice(0, 5)) {
+      expect(notesFrom(`- ${line}`), `"${line}" is over 110 characters`).toEqual([line])
+    }
+  }
+})

@@ -35,11 +35,11 @@ Draw a floor plan by hand, or ask Claude Code, Cursor or Codex to draw it. You b
 
 - **Draw at real sizes.** Walls, doors, windows and furniture, in feet or metric. Type a length and the wall is that long.
 - **See it three ways.** Plan from above, 3D, and Walk, which puts you inside at eye height.
-- **Draw with your agent.** Connect Claude Code, Cursor or Codex with one click. Ask in plain words and watch the design change. You can undo everything the agent did in one step.
-- **Find what does not fit.** Make Room flags parts that overlap, a door that cannot open, anything pushed through a wall, and walkways under 3 ft.
+- **Draw with your agent.** If Claude Code, Cursor or Codex is on your Mac, connect it with one click. Ask in that agent, in plain words, and watch the design change. You can undo an agent's latest run in one click, until you make an edit of your own.
+- **Find what does not fit.** Make Room flags parts that overlap, a door whose swing is blocked, a part that goes into a wall, and a gap under 3 ft between two large pieces in the same room.
 - **Start from a template.** 15 of them: homes, single rooms, places of work, and things built from shapes, such as a fitted wardrobe or a deck.
 - **Trace a floor plan.** Import a picture of a plan, mark one distance you know, and trace the walls to scale.
-- **Share it.** Export a 3D viewer in one file that opens in any browser, a picture, a one-page plan as a PDF, a parts list, or a 3D model for other apps.
+- **Share it.** Export a 3D viewer as one HTML file that opens in a current browser, a picture, a one-page plan as a PDF, a parts list, or a GLB model for other 3D apps.
 
 <p align="center">
   <img src="docs/landing/2bhk-plan.png" width="430" alt="The same flat as a floor plan, with room names and sizes">
@@ -48,42 +48,49 @@ Draw a floor plan by hand, or ask Claude Code, Cursor or Codex to draw it. You b
 
 ## Install
 
-1. Download the `.dmg` from the [latest release](https://github.com/makeroom-design/makeroom/releases/latest).
-2. Open it and drag Make Room to Applications.
-
 Make Room is free. It needs macOS 13 or later on Apple silicon (M1 or newer).
 
-Releases are signed with an Apple Developer ID and notarized by Apple, so macOS opens them without a warning. The app tells you when a newer version is out and what changed in it. Nothing downloads until you say so.
+1. Open the [latest release](https://github.com/makeroom-design/makeroom/releases/latest) and download the `.dmg` file under Assets.
+2. Open it and drag Make Room to Applications.
+3. Open Make Room from Applications.
+
+Releases are signed with an Apple Developer ID and notarized by Apple. The app checks for updates and shows what changed. A new version downloads only when you press Download and install.
 
 ## Connect an agent
 
-Open Make Room. On Home, open **Connect an agent** and press **Connect** next to Claude Code, Cursor or Codex. Then ask in your agent, with Make Room open:
+You do not need an agent. Everything can be drawn by hand.
+
+Claude Code, Cursor and Codex are separate apps, with their own accounts and prices. Install one first. Make Room has no chat of its own: you ask in your agent.
+
+1. Open Make Room. On Home, open **Connect an agent** and press **Connect** next to your agent. Only agents found on your Mac can be connected.
+2. Restart your agent, or start a new chat in it.
+3. Ask there, with Make Room running:
 
 ```text
 Draw a 1 bedroom flat of about 600 sq ft in Make Room.
 ```
 
-To connect from a terminal:
+To connect from a terminal, these are the commands the Connect button runs:
 
 ```bash
-claude mcp add --transport http make-room http://localhost:4646/mcp
+claude mcp add --transport http --scope user make-room http://localhost:4646/mcp
 ```
 
 ```bash
 codex mcp add make-room --url http://localhost:4646/mcp
 ```
 
-Any other agent that supports MCP can use the same address: `http://localhost:4646/mcp`.
+Any other agent that supports MCP over Streamable HTTP can use the same address: `http://localhost:4646/mcp`.
 
-You do not need an agent. Everything can be drawn by hand.
+Make Room stays in the menu bar after you close its window, and a connected agent can still draw. To stop it, choose **Quit Make Room** from the menu bar icon.
 
 ## Private by default
 
 - **Your designs are files on your Mac**, in `~/Documents/Make Room` or a folder you choose. Each design is one `.makeroom` file.
-- **No account, no analytics, no tracking.**
-- **The part agents talk to listens on this Mac only.** Other computers on your network cannot reach it.
-- **One request leaves your Mac:** the update check. When the app opens, and every six hours while it runs, it asks this repository's releases on GitHub whether a newer version exists. The request carries nothing about you or your designs.
-- **What you ask your agent goes to your agent**, under its own terms. It does not pass through Make Room.
+- **No account and no analytics.**
+- **The part agents talk to listens on this Mac only.** Other computers cannot reach it. Any program on this Mac can, with no password, while Make Room is running.
+- **Make Room checks GitHub for updates** when it opens, every six hours while it runs, and when you ask. GitHub sees your IP address and a random ID saved on your Mac, which stays the same between checks. Nothing from your designs is sent.
+- **Your agent sends things to its own service:** what you ask it, and what it reads from your designs to answer. That is under your agent's terms. Make Room does not send it.
 
 The full list of what is stored and sent is in [docs/PRIVACY.md](docs/PRIVACY.md).
 
