@@ -6,13 +6,16 @@
 
 <p align="center">
   Design any space with your agent.<br>
-  A free, open-source 3D design app for Mac that you and your AI agent draw in together.
+  A free, open-source floor plan and 3D home design app for Mac.<br>
+  Draw it by hand, or let Claude Code, Cursor or Codex draw it over MCP.
 </p>
 
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#what-it-does">What it does</a> ·
-  <a href="#connect-an-agent">Connect an agent</a> ·
+  <a href="#connect-an-agent-mcp-server">Connect an agent</a> ·
+  <a href="#how-it-compares">Compare</a> ·
+  <a href="#questions">Questions</a> ·
   <a href="#private-by-default">Privacy</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="mailto:hello@makeroom.design">Contact</a>
@@ -29,7 +32,9 @@
   <img src="docs/landing/2bhk-3d.png" width="860" alt="Make Room showing a 2 bedroom flat in 3D, with its rooms and parts listed on the left">
 </p>
 
-Draw a floor plan by hand, or ask Claude Code, Cursor or Codex to draw it. You both work on the same design at the same time. Every wall, door and piece of furniture has a real size, so you can check that things fit and then walk through the rooms.
+Make Room is floor plan and home design software for Mac. Use it to plan a home, a single room, an interior, an office or a shop.
+
+Draw a floor plan or a room layout by hand, or ask Claude Code, Cursor or Codex to draw it. You both work on the same design at the same time. Every wall, door and piece of furniture has a real size, so you can check that things fit and then walk through the rooms.
 
 ## What it does
 
@@ -56,9 +61,11 @@ Make Room is free. It needs macOS 13 or later on Apple silicon (M1 or newer).
 
 Releases are signed with an Apple Developer ID and notarized by Apple. The app checks for updates and shows what changed. A new version downloads only when you press Download and install.
 
-## Connect an agent
+## Connect an agent (MCP server)
 
 You do not need an agent. Everything can be drawn by hand.
+
+Make Room has an MCP server built in. It starts with the app, and it is how an agent reads and changes your designs.
 
 Claude Code, Cursor and Codex are separate apps, with their own accounts and prices. Make Room has no chat of its own: you ask in your agent.
 
@@ -84,9 +91,48 @@ codex mcp add make-room --url http://localhost:4646/mcp
 
 Cursor has no command. The Connect button writes Make Room into `~/.cursor/mcp.json`, and Cursor may ask you to approve the new server in its own settings.
 
-Any other agent that supports MCP over Streamable HTTP can use the same address: `http://localhost:4646/mcp`.
+Any other agent that supports MCP over Streamable HTTP can use the Make Room MCP server at the same address: `http://localhost:4646/mcp`.
 
 Make Room stays in the menu bar after you close its window, and a connected agent can still draw. To stop it, choose **Quit Make Room** from the menu bar icon.
+
+## How it compares
+
+Make Room is an alternative to these apps when the job is laying out a home or a room at real sizes. Prices and plans change, so check each maker's site.
+
+| App           | Price                               | Open source           | Where it runs               |
+| ------------- | ----------------------------------- | --------------------- | --------------------------- |
+| **Make Room** | Free                                | Yes, GPL 3.0 or later | Mac app, Apple silicon      |
+| Sweet Home 3D | Free                                | Yes, GPL              | Windows, Mac and Linux apps |
+| SketchUp      | Paid plans, with a free web version | No                    | Web, Windows and Mac        |
+| Floorplanner  | Free plan, paid plans for more      | No                    | Web                         |
+| RoomSketcher  | Free plan, paid plans for more      | No                    | Apps and web                |
+| Planner 5D    | Free plan, paid plans for more      | No                    | Web and apps                |
+
+What Make Room adds is the agent. Its MCP server lets Claude Code, Cursor or Codex draw and change the same design you have open, and it checks the result for overlaps, blocked doors and tight walkways.
+
+What it does not do: it has no Windows, Linux, web or phone version, and no photo-real renders.
+
+## Questions
+
+### Is there free floor plan software for Mac?
+
+Yes. Make Room is free and open source. It needs macOS 13 or later on Apple silicon. There is no account, no trial and no paid plan.
+
+### Can an AI agent draw a floor plan?
+
+Yes. Connect Claude Code, Cursor or Codex, then ask in plain words, for example "Draw a 2 bedroom flat of about 800 sq ft in Make Room". The agent draws walls, doors, windows and furniture at real sizes. You can change anything by hand afterward.
+
+### Does it work with ChatGPT or the Claude chat app?
+
+Not with a chat app in a browser. Make Room listens on your Mac only, so the agent must run on your Mac. Claude Code, Cursor and Codex do.
+
+### Does it work without internet?
+
+Yes, for drawing by hand. Your designs are files on your Mac. An agent needs its own connection, and the update check needs GitHub.
+
+### Does it run on Windows, Linux or an Intel Mac?
+
+No. Make Room is a Mac app for Apple silicon, M1 or newer.
 
 ## Private by default
 
