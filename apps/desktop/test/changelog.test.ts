@@ -73,7 +73,9 @@ test('CHANGELOG.md itself can be read and has something to say', () => {
   for (const r of all) {
     if (r.version) expect(r.date, `${r.version} needs a date`).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   }
-  expect(all[0].summary.length + all[0].groups.length).toBeGreaterThan(0)
+  // Unreleased may be empty right after a release. The newest entry with a version must say something.
+  const newest = all.find((r) => r.version) ?? all[0]
+  expect(newest.summary.length + newest.groups.length).toBeGreaterThan(0)
 })
 
 test('the lines the app shows from CHANGELOG.md are not cut off', () => {

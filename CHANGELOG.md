@@ -6,6 +6,8 @@ Each version starts with a summary, then lists. The first lines of the lists are
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Summary
 
 The first version of Make Room: a free 3D design app for Mac. Draw by hand, or with an AI agent.
